@@ -76,11 +76,11 @@
 <main class="wrap landing">
   <div class="welcome">
     <h1>Money skills for <em>real life.</em></h1>
-    <p id="home-intro">Pick a topic and try a short lesson.</p>
-    <div class="home-tabs" role="tablist" aria-label="Learning resources" hidden>
-      <button id="lessons-tab" role="tab" aria-controls="lessons" aria-selected="true">All lessons</button>
-      <button id="parents-tab" role="tab" aria-controls="parents" aria-selected="false" tabindex="-1">For parents</button>
-    </div>
+    <p>Pick a topic and try a short lesson.</p>
+    <nav class="home-links" aria-label="Learning resources">
+      <a href="lessons.html">All lessons</a>
+      <a href="#parents">For parents</a>
+    </nav>
   </div>
   <div class="home-layout">
   <section class="topics" id="lessons" aria-label="All 12 lessons">
@@ -105,9 +105,9 @@
 <a class="sub" data-lesson-id="protect-secure" href="learn/protect-secure.html">Scams &amp; identity theft<small>Lesson 3</small></a>
 </div></details>
 </section>
-<section class="side" id="parents">
-<div class="special">
-  <h2>For parents of high schoolers</h2>
+<aside class="side">
+<section class="special" id="parents" tabindex="-1" aria-labelledby="parents-title">
+  <h2 id="parents-title">For parents of high schoolers</h2>
   <a class="account-logo" href="trump-accounts/index.html">
     <img src="assets/trump-account.png" alt="" width="52" height="52">
     <strong>Trump Accounts</strong>
@@ -117,8 +117,8 @@
     <strong>Custodial accounts</strong>
     <small>If I give my teen stock, when do they take control?</small>
   </a>
-</div>
 </section>
+</aside>
 </div>
   <nav class="more" aria-label="More to explore">
     <p class="more-label">More to explore</p>

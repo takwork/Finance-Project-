@@ -21,7 +21,7 @@ h1{font-size:clamp(2.08rem,7.8vw,3.62rem);letter-spacing:-.062em}
 h2{font-size:1.38rem;letter-spacing:-.043em}
 h3{font-size:1.15rem;letter-spacing:-.032em}
 p{color:var(--muted);text-wrap:pretty}
-:scope{width:min(100% - 2.4rem,52rem);margin-inline:auto}
+:scope{width:min(100% - 2.4rem,66rem);margin-inline:auto}
 :scope{flex:1;padding-block:1.88rem 2.5rem}
 header{border-bottom:1px solid var(--rule);background:#fff;z-index:10;position:relative}
 .top,.bar,.brand,.nav,.nav a,.foot,.row,.topic summary,.sub,.side a,.mini,.answers label,.lookup,.overline,.amount,.pair,.tally,.chip,.filters,.barline{display:flex;align-items:center}
@@ -95,13 +95,14 @@ details[open]>summary .plus::after{display:none}
 :scope{padding-top:1.4rem}
 .topic summary{min-height:4.58rem;padding:.8rem 0}
 .home-layout{gap:1.3rem}
-@media(min-width:34rem){:scope{width:min(100% - 4.5rem,52rem)}.topic summary{gap:1.15rem}.topic h2{font-size:1.53rem}}
+@media(min-width:34rem){:scope{width:min(100% - 4.5rem,66rem)}.topic summary{gap:1.15rem}.topic h2{font-size:1.53rem}}
 @media(min-width:49rem){
  .top{height:4.85rem}
  .brand{font-size:1.36rem}
  :scope{padding-block:clamp(2.6rem,4.5vw,4.1rem)}
  .welcome p{font-size:1.17rem;max-width:100%;margin:.95rem 0 2.5rem}
 
+ .home-layout{grid-template-columns:minmax(0,1.7fr) minmax(18rem,1fr);gap:clamp(2rem,5.5vw,5rem)}
  .topic summary{min-height:6.39rem}
  .topic h2{font-size:1.65rem}
  .topic p{font-size:1rem}
@@ -113,19 +114,21 @@ footer.wrap{display:flex;justify-content:space-between;align-items:center;flex-w
 footer.wrap a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 
 }
-.landing .home-tabs {
-  display:flex;gap:1.5rem;border-bottom:1px solid var(--rule);
+.landing .home-links {
+  display:flex;gap:1.5rem;border-bottom:1px solid var(--rule);margin-bottom:1rem;
 }
-.landing .home-tabs button {
-  padding:.65rem .25rem;min-height:44px;font-weight:700;color:var(--muted);
-  border-bottom:2px solid transparent;
+.landing .home-links a {
+  padding:.65rem .25rem;min-height:44px;font-weight:700;color:var(--teal);
+  border-bottom:2px solid transparent;text-align:center;
 }
-.landing .home-tabs button[aria-selected=true] {color:var(--teal);border-color:currentColor}
-.landing .home-tabs button:hover {color:var(--teal)}
-.landing .side {margin-top:1.2rem}
+.landing .home-links a:is(:hover,:focus-visible) {border-color:currentColor;text-decoration:none}
+.landing #parents.highlight {
+  border-color:var(--teal);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 13%,transparent);
+}
 @media(max-width:540px) {
-  .landing .home-tabs {gap:0}
-  .landing .home-tabs button {flex:1}
+  .landing .home-links {gap:0}
+  .landing .home-links a {flex:1}
 }
 .landing .welcome p {margin-bottom:1rem}
 .landing .more {margin-top:2.5rem;max-width:none;padding:0}
