@@ -22,3 +22,5 @@ skills/
 
 # Local phone-size preview tool — for checking layouts, not part of the site
 /phone.html
+
+/artifacts/

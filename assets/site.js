@@ -16,6 +16,7 @@
     ['ask-ai', 'ti-sparkles', 'Ask AI'],
     ['quiz', 'ti-clipboard-check', 'Money Quiz'],
     ['glossary', 'ti-vocabulary', 'Glossary'],
+    ['scenarios', 'ti-bulb', 'Scenarios'],
     ['feedback', 'ti-message-circle', 'Feedback'],
     ['about', 'ti-info-circle', 'About']
   ];
@@ -72,7 +73,8 @@
         const m = a.getAttribute('href').match(/learn\/([\w-]+)\.html/);
         if (m) a.dataset.lessonId = m[1];
       });
-      const lede = document.querySelector('main .lede');
+      document.addEventListener('lessons-rendered',paintProgress);
+      const lede = document.querySelector('main .dir-head, main .lede');
       if (lede) lede.insertAdjacentHTML('afterend', progressBox('progress-box'));
     }
   }
@@ -86,7 +88,7 @@
     btn.className = 'theme-btn';
     const paint = () => {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      btn.innerHTML = `<i class="ti ${dark ? 'ti-sun' : 'ti-moon'}" aria-hidden="true"></i>`;
+      btn.textContent = dark ? '☀' : '☾';
       btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     };
     btn.addEventListener('click', () => {
@@ -105,7 +107,8 @@
     const openBtn = document.getElementById('menu-open');
     if (!openBtn) return;
     const cur = on => on ? ' aria-current="page"' : '';
-    const groups = PILLARS.map(p => `
+    const browseOrder = ['invest','save','make','protect'];
+    const groups = browseOrder.map(key => PILLARS.find(p=>p.key===key)).map(p => `
       <details class="nav-group" data-accent="${p.key}"${p.lessons.some(([id]) => id === PAGE) ? ' open' : ''}>
         <summary><span class="dot"></span>${p.name}<i class="ti ti-chevron-right chev" aria-hidden="true"></i></summary>
         ${p.lessons.map(([id, t]) => `<a class="sub" href="${lessonHref(id)}" data-lesson-id="${id}"${cur(id === PAGE)}>${amp(t)}</a>`).join('')}
@@ -119,8 +122,8 @@
     dlg.setAttribute('aria-label', 'Site menu');
     dlg.innerHTML = `
       <div class="drawer-head">
-        <a class="logo" href="${href('index')}"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Teen Money <em>Lab</em></a>
-        <button class="menu-btn" id="menu-close" aria-label="Close menu" autofocus><i class="ti ti-x" aria-hidden="true"></i></button>
+        <a class="logo" href="${href('index')}"><img src="${ROOT}assets/mark.svg" width="32" height="32" alt=""><span>Teen Money <em>Lab</em></span></a>
+        <button class="menu-btn" id="menu-close" aria-label="Close menu" autofocus>×</button>
       </div>
       ${progressBox('drawer-progress')}
       <nav class="drawer-body">
@@ -129,6 +132,8 @@
         ${groups}
         <div class="nav-divider" role="separator"></div>
         ${extras}
+        <a class="nav-link" href="${ROOT}index.html#parents">For parents</a>
+        <a class="nav-link" href="${ROOT}mortgage-calculator/">Mortgage calculator</a>
       </nav>`;
     document.body.appendChild(dlg);
 
@@ -611,49 +616,6 @@
     r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   }
 
-  /* ---------- ask-ai: copy prompt ---------- */
-  function bindCopy() {
-    document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
-      const text = document.getElementById(btn.dataset.copy).textContent.trim();
-      const original = btn.innerHTML;
-      const done = () => {
-        btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i> Copied';
-        btn.classList.add('copied');
-        setTimeout(() => { btn.innerHTML = original; btn.classList.remove('copied'); }, 1600);
-      };
-      const fallback = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* copy unsupported; text stays visible to select by hand */ }
-        ta.remove();
-      };
-      if (typeof gtag === 'function') gtag('event', 'ai_prompt_copy', { prompt_id:btn.dataset.copy });
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-      else fallback();
-    }));
-  }
-
-  /* ---------- glossary search ---------- */
-  function bindGlossary() {
-    const input = document.getElementById('glossary-search');
-    if (!input) return;
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      let any = false;
-      document.querySelectorAll('.term').forEach(t => {
-        const hit = !q || t.textContent.toLowerCase().includes(q);
-        t.hidden = !hit;
-        if (hit) any = true;
-      });
-      document.querySelectorAll('[data-term-group]').forEach(g => { g.hidden = !g.querySelector('.term:not([hidden])'); });
-      document.querySelector('.no-results').style.display = any ? 'none' : 'block';
-    });
-  }
-
   /* ---------- loan calculator: Car | Home switch ---------- */
   function bindLoanSwitch() {
     const box = document.querySelector('.loan-calc');
@@ -665,34 +627,6 @@
     }));
   }
 
-  /* ---------- tools page: Calculators | Tools switch (phones only; both columns show on wide screens) ---------- */
-  function bindToolsSwitch() {
-    const split = document.querySelector('.tools-split');
-    const tabs = [...document.querySelectorAll('[data-tools-tab]')];
-    if (!split || !tabs.length) return;
-    const show = (key, focus) => {
-      split.dataset.show = key;
-      tabs.forEach(t => {
-        const on = t.dataset.toolsTab === key;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      try { sessionStorage.setItem('toolsTab', key); } catch (e) { /* storage blocked; the default tab still works */ }
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t.dataset.toolsTab));
-      t.addEventListener('keydown', e => {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        e.preventDefault();
-        show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.toolsTab, true);
-      });
-    });
-    let saved = null;
-    try { saved = sessionStorage.getItem('toolsTab'); } catch (e) { /* storage blocked */ }
-    show(saved === 'tools' ? 'tools' : 'calc');
-  }
-
   document.querySelectorAll('.top-links a').forEach(a => { if (a.dataset.page === PAGE) a.setAttribute('aria-current', 'page'); });
   buildProgressViews();
   buildThemeToggle();
@@ -702,10 +636,7 @@
   readProgress();
   bindChecks();
   document.querySelectorAll('[data-tool]').forEach(el => { const init = TOOLS[el.dataset.tool]; if (init) init(el); });
-  document.querySelectorAll('input[type=range]').forEach(r => { r.addEventListener('input', () => paintRange(r)); paintRange(r); });
-  bindCopy();
-  bindGlossary();
-  bindToolsSwitch();
+  document.querySelectorAll('.parts-page input[type=range]').forEach(r => { r.addEventListener('input', () => paintRange(r)); paintRange(r); });
   bindLoanSwitch();
   paintProgress();
 })();

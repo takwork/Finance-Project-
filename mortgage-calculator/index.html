@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script>try{if(localStorage.getItem('tml2-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <link rel="canonical" href="https://highschool-finance.com/mortgage-calculator/">
+    <link rel="icon" href="../favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="../assets/site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage and car loan calculator | Teen Money Lab</title>
+<meta name="description" content="Estimate monthly costs, compare mortgages or car loans and explore extra payments with an exportable amortization schedule."><link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="mortgage.css">
+<script src="loan.js" defer></script><script src="mortgage.js" defer></script>
+<link rel="stylesheet" href="../assets/design.css">
+</head>
+<body class="family mortgage-page" data-page="mortgage-calculator" data-root="../">
+<header class="site-header">
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
+  <nav class="top-links" aria-label="Main">
+    <a href="../index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="../tools.html" data-page="tools">Tools</a>
+    <a href="../glossary.html" data-page="glossary">Glossary</a>
+    <a href="../ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="../lessons.html" data-page="lessons">Lessons</a>
+    <a href="../scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="../quiz.html" data-page="quiz">Money quiz</a>
+  </nav>
+</header>
+<main class="wrap calc">
+  <noscript>Enable JavaScript to calculate loan payments and compare options.</noscript>
+  <div class="loan-tabs" role="tablist" aria-label="Loan type">
+    <button type="button" role="tab" id="home-tab" aria-selected="true" aria-controls="loan-panel">Home</button>
+    <button type="button" role="tab" id="car-tab" aria-selected="false" aria-controls="loan-panel" tabindex="-1">Car</button>
+  </div>
+  <div id="loan-panel" role="tabpanel" aria-labelledby="home-tab">
+  <div class="heading">
+    <div><h1 id="loan-title">Mortgage calculator</h1><p id="loan-intro">Adjust the sliders or type a number to see the monthly cost of owning a home.</p></div>
+    <div class="controls">
+      <button id="reset" class="subtle" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 0 5"/></svg>Reset</button>
+      <button id="compare" class="solid" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="15" rx="2"/><rect x="14" y="2" width="7" height="18" rx="2"/></svg><span>Compare options</span></button>
+    </div>
+  </div>
+  <div class="compare-banner" id="compare-banner" hidden>
+    <div><strong>Option A saved</strong><span id="a-text"></span></div>
+    <div class="inline-actions"><button class="textlink" id="lookup">Side by side</button><button class="x" id="stop" aria-label="Stop comparing">×</button></div>
+  </div>
+  <div class="mini" aria-live="polite"><span>Monthly budget</span><strong id="mini-amount"></strong><a href="#results">Breakdown</a></div>
+  <div class="workspace">
+    <section class="inputs panel" aria-label="Fixed-rate loan inputs">
+      <div class="main-inputs">
+        <div class="row">
+          <div class="line">
+            <label id="price-label" for="price">Home price</label>
+            <div class="box wide"><span>$</span><input type="text" inputmode="decimal" id="price" value="500,000" autocomplete="off" aria-describedby="error-price"></div>
+          </div>
+          <input class="range" id="slide-price" type="range" min="0" max="1500000" step="5000" value="500000" aria-label="Home price in dollars">
+          <div class="ends"><span>$0</span><span id="max-price">$1.5M</span></div>
+          <span class="error" role="status" id="error-price"></span>
+        </div>
+        <div class="row">
+          <div class="line">
+            <label for="down">Down payment</label>
+            <div class="pair">
+              <div class="box"><span>$</span><input id="down" type="text" inputmode="decimal" value="100,000" aria-describedby="error-down" autocomplete="off"></div>
+              <div class="box pct"><input id="percent" type="text" inputmode="decimal" value="20" aria-label="Down payment percent" aria-describedby="error-percent" autocomplete="off"><span>%</span></div>
+            </div>
+          </div>
+          <input class="range" id="slide-down" type="range" min="0" max="100" step="1" value="20" aria-label="Down payment as a percentage">
+          <div class="ends"><span>0%</span><button type="button" id="twenty">Set to 20%</button><span>100%</span></div>
+          <span class="error" role="status" id="error-down"></span><span class="error" role="status" id="error-percent"></span>
+        </div>
+        <div class="row">
+          <div class="line">
+            <label for="rate">Interest rate</label>
+            <div class="stepped">
+              <button id="minus" aria-label="Decrease rate by 0.125 percentage points">−</button>
+              <div class="box pct"><input id="rate" type="text" inputmode="decimal" value="6.5" autocomplete="off" aria-describedby="error-rate"><span>%</span></div>
+              <button id="plus" aria-label="Increase rate by 0.125 percentage points">+</button>
+            </div>
+          </div>
+          <input class="range" id="slide-rate" type="range" min="0" max="12" value="6.5" step="0.125" aria-label="Fixed annual interest rate">
+          <div class="ends"><span>0%</span><span id="max-rate">12%</span></div>
+          <span class="error" role="status" id="error-rate"></span>
+        </div>
+        <fieldset class="terms"><legend>Loan term</legend>
+          <div class="term-options">
+            <label><input type="radio" name="term" value="10"><span>10 years</span></label>
+            <label><input type="radio" name="term" value="15"><span>15 years</span></label>
+            <label><input type="radio" name="term" value="20"><span>20 years</span></label>
+            <label><input type="radio" name="term" value="30" checked><span>30 years</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="car-cost" id="car-cost" hidden>
+        <div class="line"><label for="carInsurance">Monthly car insurance</label>
+          <span class="box"><span>$</span><input type="text" id="carInsurance" value="200" inputmode="decimal" autocomplete="off" aria-describedby="error-carInsurance"></span>
+        </div>
+        <span class="error" role="status" id="error-carInsurance"></span>
+      </div>
+      <details class="option" id="other">
+        <summary><span>Taxes, insurance &amp; HOA</span><strong id="cost-total"></strong></summary>
+        <div class="option-content">
+          <p>Enter your own estimates. Taxes and insurance can change. HOA dues are usually paid separately.</p>
+          <div class="costs">
+            <label>Property tax <small>per year</small><span class="box"><input id="taxRate" type="text" inputmode="decimal" value="1.1" aria-describedby="error-taxRate" autocomplete="off"><span>%</span></span><span class="error" role="status" id="error-taxRate"></span></label>
+            <label>Home insurance <small>per year</small><span class="box"><span>$</span><input id="insurance" type="text" inputmode="decimal" value="1,800" aria-describedby="error-insurance" autocomplete="off"></span><span class="error" role="status" id="error-insurance"></span></label>
+            <label>HOA dues <small>per month</small><span class="box"><span>$</span><input id="hoa" type="text" inputmode="decimal" value="0" aria-describedby="error-hoa" autocomplete="off"></span><span class="error" role="status" id="error-hoa"></span></label>
+            <label id="pmi-label">Mortgage insurance <small>per month</small><span class="box"><span>$</span><input id="pmi" type="text" inputmode="decimal" value="150" aria-describedby="error-pmi pmi-description" autocomplete="off"></span><span class="error" role="status" id="error-pmi"></span></label>
+          </div>
+          <p id="pmi-description"></p>
+        </div>
+      </details>
+      <details class="option" id="overpay">
+        <summary><span>Extra principal</span><strong id="extra-total"></strong></summary>
+        <div class="option-content">
+          <p>Pay a little more each month to see how much sooner you could pay off the loan.</p>
+          <div class="line"><label for="extra">Extra per month</label><span class="box"><span>$</span><input id="extra" value="0" inputmode="decimal" autocomplete="off" type="text" aria-describedby="error-extra"></span></div>
+          <span class="error" role="status" id="error-extra"></span>
+          <input class="range" id="slide-extra" type="range" min="0" max="2000" step="25" value="0" aria-label="Additional principal per month">
+          <div class="chips"><button data-extra="0">$0</button><button data-extra="100">$100</button><button data-extra="250">$250</button><button data-extra="500">$500</button><button data-extra="1000">$1,000</button></div>
+          <p id="save-explainer" role="status"></p>
+        </div>
+      </details>
+    </section>
+    <aside class="results panel" id="results" aria-label="Estimated costs">
+      <div class="result-top">
+        <div class="summary-art" aria-hidden="true"></div>
+        <div class="result-label">Estimated monthly cost</div>
+        <div class="total" aria-live="polite" aria-atomic="true"><span id="total">—</span><small>/mo</small></div>
+        <div id="caption"></div>
+        <div class="delta" id="delta" hidden></div>
+      </div>
+      <div class="result-main">
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <dl class="breakdown" id="breakdown"></dl>
+        <button id="edit-costs" class="textlink">Edit taxes and insurance</button>
+        <div id="savings" hidden></div>
+        <div class="metrics">
+          <div><span>Loan amount</span><strong id="borrowed"></strong></div>
+          <div><span>Total interest</span><strong id="interest"></strong></div>
+          <div><span>Payoff time</span><strong id="duration"></strong></div>
+        </div>
+        <button class="outline" id="schedule-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>View payment schedule</button>
+      </div>
+    </aside>
+  </div>
+  <p class="example-note" id="loan-note">Sample figures for a U.S. fixed-rate home loan. Rates are illustrative. Your actual costs may differ.</p>
+  <section class="explore panel" aria-labelledby="change-head">
+    <div class="experiment"><h2 id="change-head">What if you changed one thing?</h2><p>Choose an example to see the impact. You can undo it.</p></div>
+    <div class="ideas">
+      <button data-idea="rate"><span id="rate-idea">Lower the rate</span><strong id="rate-diff"></strong></button>
+      <button data-idea="term"><span id="term-idea">Change the term</span><strong id="term-diff"></strong></button>
+      <button data-idea="extra"><span id="extra-idea">Pay extra</span><strong id="extra-diff"></strong></button>
+    </div>
+    <div id="undo-row" hidden><span id="undo-label"></span><button id="undo" class="textlink">Undo</button></div>
+  </section>
+  <section id="timeline" class="explore panel">
+    <div class="timeline-head"><div><h2>Watch your loan shrink</h2><p>Move along the timeline to see how much you still owe.</p></div><div class="balance-value"><span id="balance-label"></span><strong id="balance"></strong></div></div>
+    <div class="plot">
+      <svg id="chart" viewBox="0 0 1000 168" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2866fb" stop-opacity=".19"/><stop offset="100%" stop-color="#2866fb" stop-opacity=".015"/></linearGradient></defs>
+        <path d="M0 9H1000 M0 84H1000 M0 159H1000" stroke="#d6dfec" stroke-dasharray="6 5" fill="none"/>
+        <path id="area" fill="url(#wash)"/><path id="curve" stroke="#235cef" stroke-width="3.5" vector-effect="non-scaling-stroke" fill="none"/>
+        <line id="cursor" y1="5" y2="159" stroke="#4975ea" stroke-width="1.6" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="point" aria-hidden="true"></div>
+      <input type="range" id="month" min="0" max="360" value="60" step="1" aria-label="Month on loan timeline">
+    </div>
+    <div class="ends"><span>Start</span><span id="mid"></span><span id="end"></span></div>
+    <div class="stats"><span>Principal paid <b id="paid"></b></span><span>Interest paid <b id="paid-interest"></b></span></div>
+  </section>
+  <details class="method" id="home-method">
+    <summary>How we calculate these estimates</summary>
+    <p>This estimates a fully amortizing, conventional U.S. fixed-rate mortgage with monthly payments. Use the interest rate, which can differ from the APR. Principal and interest are calculated from the borrowed amount, monthly rate and number of payments. At 0%, principal is spread evenly over the term.</p>
+    <p>The large number is a first-month housing budget rounded to the nearest dollar. It includes annual property tax as a percentage of the price, homeowners insurance divided by 12, HOA dues, any estimated private mortgage insurance (PMI) and any extra principal. Some bills are paid separately. It excludes closing costs, points, utilities, repairs and income tax effects. Homeownership costs continue after payoff.</p>
+    <p>Below 20% down, the calculator uses an editable $150 monthly PMI example. Replace it with a lender estimate or enter $0 if it does not apply. It assumes an approved cancellation when the balance reaches 80% of the original price. Actual requirements vary. For many qualifying loans, borrowers can request cancellation at 80% of original value. Automatic termination generally occurs at the scheduled 78% date if payments are current, subject to other rules.</p>
+    <p>Extra payments go to principal without a penalty or recast. Confirm how your servicer applies payments. Total interest excludes insurance, taxes, fees and HOA dues. Calculations use unrounded amounts, so displayed lines may differ by a cent.</p>
+    <p class="source-links">Consumer Financial Protection Bureau resources</p>
+    <div class="resource-links">
+      <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/">Monthly payments</a>
+      <a href="https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/">Housing costs</a>
+      <a href="https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/">PMI rules</a>
+      <a href="https://www.consumerfinance.gov/consumer-tools/mortgages/your-mortgage-servicer-must-comply-with-federal-rules/">Extra payments</a>
+    </div>
+  </details>
+  <details class="method" id="car-method" hidden>
+    <summary>How we calculate these estimates</summary>
+    <p>We subtract your down payment from the car price and spread the loan over the selected number of months at a fixed annual interest rate. At 0%, each payment covers an equal share of the loan.</p>
+    <p>The first monthly estimate includes the loan payment, car insurance and any extra principal. Extra payments reduce the balance without a penalty in this example. Fuel, repairs, registration, taxes and fees are excluded.</p>
+  </details>
+  </div>
+</main>
+<dialog id="schedule" aria-labelledby="sch-title">
+  <div class="dialog-head"><h2 id="sch-title">Payment schedule</h2><button aria-label="Close schedule" data-dismiss class="x">×</button></div>
+  <div class="dialog-main">
+    <p id="schedule-note">Principal includes any extra payment. The loan payment excludes taxes, insurance and HOA dues.</p>
+    <div class="toolbar">
+      <div class="chips"><button data-interval="12" aria-pressed="true">Yearly</button><button data-interval="1" aria-pressed="false">Monthly</button></div>
+      <button class="textlink" id="download">Download monthly CSV</button>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Loan payments"><table><thead><tr><th id="period">Year</th><th>Loan payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</dialog>
+<dialog id="comparison" aria-labelledby="comparison-title">
+  <div class="dialog-head"><h2 id="comparison-title">Compare options</h2><button aria-label="Close comparison" data-dismiss class="x">×</button></div>
+  <div class="dialog-main"><p id="compare-copy"></p><div class="table-scroll"><table><thead><tr><th>Estimate</th><th>Saved A</th><th>Current B</th></tr></thead><tbody></tbody></table></div>
+  <div class="dialog-actions"><button class="subtle" id="restore">Restore A</button><button class="solid" id="keep">Keep B</button></div></div>
+</dialog>
+
+<footer class="pagefoot wrap">Teen Money Lab · For educational use only</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

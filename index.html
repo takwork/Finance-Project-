@@ -52,53 +52,72 @@
   if (target) location.replace(target);
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/design.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body data-root="" data-page="index">
 
 <header class="site-header">
-  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-  <a class="logo" href="index.html"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Teen Money <em>Lab</em></a>
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
   <nav class="top-links" aria-label="Main">
-    <a href="lessons.html" data-page="lessons">Lessons</a><a href="tools.html" data-page="tools">Tools</a><a href="quiz.html" data-page="quiz">Quiz</a><a href="ask-ai.html" data-page="ask-ai">Ask AI</a><a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="tools.html" data-page="tools">Tools</a>
+    <a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="lessons.html" data-page="lessons">Lessons</a>
+    <a href="scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="quiz.html" data-page="quiz">Money quiz</a>
   </nav>
 </header>
 
-<main class="home">
-  <section class="hero">
-    <h1>Money skills for real life, <em>before</em> you need them.</h1>
-    <p>Lessons and tools that show high schoolers how money really works — with your own numbers.</p>
-    <a class="btn btn-primary" href="learn/make-jobs.html">Start learning <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-  </section>
-
-  <div class="home-right">
-  <section class="pillars" aria-label="Browse by topic">
-    <a class="pillar" data-accent="make" href="learn/make-jobs.html">
-      <span class="pillar-icon"><i class="ti ti-briefcase" aria-hidden="true"></i></span>
-      <h3>Earn</h3>
-      <p>Jobs &amp; paychecks</p>
-    </a>
-    <a class="pillar" data-accent="save" href="learn/save-banking.html">
-      <span class="pillar-icon"><i class="ti ti-pig-money" aria-hidden="true"></i></span>
-      <h3>Save</h3>
-      <p>Smart money &amp; goals</p>
-    </a>
-    <a class="pillar" data-accent="invest" href="learn/invest-funds.html">
-      <span class="pillar-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></span>
-      <h3>Invest</h3>
-      <p>Grow your money</p>
-    </a>
-  </section>
-
-  <a class="protect-line" href="learn/protect-credit.html">
-    <strong><i class="ti ti-shield" aria-hidden="true"></i>Protect what you build</strong> — credit, scams &amp; ID theft
-  </a>
+<main class="wrap landing">
+  <div class="welcome">
+    <h1>Money skills for <em>real life.</em></h1>
+    <p>Pick a topic and try a short lesson.</p>
+    <div class="entry-links">
+      <a class="start-course" href="learn/make-jobs.html">Start learning →</a>
+      <a href="lessons.html">All 12 lessons</a>
+      <a href="#parents" class="jump">For parents</a>
+    </div>
   </div>
-
+  <div class="home-layout"><section class="topics" id="lessons" aria-label="All 12 lessons"><details name="course" class="topic earn" id="earn"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Earn</h2><p>Jobs, paychecks and taxes</p></div><i class="plus" aria-hidden="true"></i></summary>
+<div><a class="sub" data-lesson-id="make-jobs" href="learn/make-jobs.html">Jobs &amp; paychecks<small>Lesson 1</small></a>
+<a class="sub" data-lesson-id="make-taxes" href="learn/make-taxes.html">Tax basics<small>Lesson 2</small></a>
+<a class="sub" data-lesson-id="make-hustles" href="learn/make-hustles.html">Side hustles<small>Lesson 3</small></a>
+</div></details>
+<details name="course" class="topic save" id="save"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Save</h2><p>Banking, budgets and goals</p></div><i class="plus" aria-hidden="true"></i></summary>
+<div><a class="sub" data-lesson-id="save-banking" href="learn/save-banking.html">Smart money<small>Lesson 1</small></a>
+<a class="sub" data-lesson-id="save-budget" href="learn/save-budget.html">Budgeting<small>Lesson 2</small></a>
+<a class="sub" data-lesson-id="save-emergency" href="learn/save-emergency.html">Emergency fund<small>Lesson 3</small></a>
+</div></details>
+<details name="course" class="topic invest" id="invest"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Invest</h2><p>Stocks, risk and compound growth</p></div><i class="plus" aria-hidden="true"></i></summary>
+<div><a class="sub" data-lesson-id="invest-funds" href="learn/invest-funds.html">Investment types<small>Lesson 1</small></a>
+<a class="sub" data-lesson-id="invest-stocks" href="learn/invest-stocks.html">What is a stock?<small>Lesson 2</small></a>
+<a class="sub" data-lesson-id="invest-compound" href="learn/invest-compound.html">Compound interest<small>Lesson 3</small></a>
+</div></details>
+<details name="course" class="topic protect" id="protect"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Protect</h2><p>Credit, insurance and scams</p></div><i class="plus" aria-hidden="true"></i></summary>
+<div><a class="sub" data-lesson-id="protect-credit" href="learn/protect-credit.html">Credit &amp; debt<small>Lesson 1</small></a>
+<a class="sub" data-lesson-id="protect-insurance" href="learn/protect-insurance.html">Insurance<small>Lesson 2</small></a>
+<a class="sub" data-lesson-id="protect-secure" href="learn/protect-secure.html">Scams &amp; identity theft<small>Lesson 3</small></a>
+</div></details>
+</section><aside class="side">
+<section id="parents" tabindex="-1" class="special">
+  <h2>For parents of high schoolers</h2>
+  <a class="account-logo" href="trump-accounts/index.html">
+    <img src="assets/trump-account.png" alt="" width="52" height="52">
+    <strong>Trump Accounts</strong>
+    <small>Could my teen convert to a Roth IRA without a job?</small>
+  </a>
+  <a class="piggy-bank" href="custodial-accounts/index.html">
+    <strong>Custodial accounts</strong>
+    <small>If I give my teen stock, when do they take control?</small>
+  </a>
+</section>
+</aside>
+</div>
   <nav class="more" aria-label="More to explore">
     <p class="more-label">More to explore</p>
     <div class="more-grid">
@@ -114,5 +133,6 @@
 
 <footer class="site-footer">© Teen Money Lab<span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span>For learning, not financial advice</footer>
 <script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

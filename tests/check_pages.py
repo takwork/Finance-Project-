@@ -1,0 +1,88 @@
+"""Validate the expanded site with Python 3.9+ from any folder."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+required = ['index.html','trump-accounts/index.html','custodial-accounts/index.html',
+            'mortgage-calculator/index.html','learn/save-budget.html',
+            'learn/invest-compound.html','glossary.html']
+refs = []
+destinations = set()
+
+
+def check_url(file, path):
+    if path.startswith(('data:', 'https://', 'mailto:')):
+        assert 'chatgpt.site' not in path, 'Preview link in ' + str(file)
+        return
+    u = urlsplit(path)
+    target = (ROOT if u.path.startswith('/') else file.parent) / unquote(u.path).lstrip('/') if u.path else file
+    target = target.resolve()
+    if target.is_dir():
+        target /= 'index.html'
+    assert ROOT in target.parents and target.is_file(), (file, path)
+    if u.fragment:
+        refs.append((target, unquote(u.fragment)))
+    if file == ROOT / 'index.html':
+        destinations.add(target.relative_to(ROOT).as_posix())
+
+
+class Check(HTMLParser):
+    def __init__(self, file):
+        super().__init__()
+        self.file = file
+        self.ids = set()
+        self.dialogs = self.tiles = self.questions = 0
+        html = file.read_text(encoding='utf8')
+        self.feed(html)
+        self.close()
+        assert not any(x in html for x in ['Preview phone', 'Option B, tiles','Test phone widths'])
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if 'id' in data:
+            assert data['id'] not in self.ids, (self.file, data['id'])
+            self.ids.add(data['id'])
+        if tag == 'dialog':
+            self.dialogs += 1
+        if 'data-open' in data:
+            refs.append((self.file, 'sheet-' + data['data-open']))
+            if data.get('class') != 'inline':
+                self.tiles += 1
+        if tag == 'details' and 'question' in data.get('class', '').split():
+            self.questions += 1
+        for key in ['for', 'aria-labelledby', 'aria-controls', 'aria-describedby']:
+            refs.extend((self.file, item) for item in data.get(key, '').split())
+        for key in ['src', 'href']:
+            if key in data:
+                check_url(self.file, data[key])
+
+
+def public_files(pattern):
+    for directory in ['.', 'assets', 'learn', 'mortgage-calculator', 'trump-accounts', 'custodial-accounts']:
+        yield from (ROOT / directory).glob(pattern)
+
+pages = {p: Check(p) for p in public_files('*.html')}
+assert all((ROOT/n) in pages for n in required)
+assert set(required[1:3] + required[4:7]) <= destinations
+assert required[3] not in destinations
+assert f'href="{required[3]}"' in (ROOT / 'tools.html').read_text()
+assert not any(d.startswith('archive/') for d in destinations)
+for css in public_files('*.css'):
+    for path in re.findall(r"""url\(['"]?([^'")]+)""", css.read_text(encoding='utf8')):
+        check_url(css, path)
+for path, anchor in refs:
+    assert anchor in pages[path].ids or anchor == 'drawer', (path, anchor)
+for font in public_files('*/*.ttf'):
+    assert (font.parent / 'OFL.txt').is_file()
+for name in required[1:3]:
+    page = pages[ROOT / name]
+    assert (page.tiles, page.dialogs, page.questions) == (4, 4, 10)
+    assert {'expand', 'questions'} <= page.ids
+assert {'birthday', 'last'} <= pages[ROOT / required[1]].ids
+assert {'interest','dividends','gains','sheet-tax','when','sale'} <= pages[ROOT / required[2]].ids
+loan = pages[ROOT / required[3]]
+assert {'price', 'down', 'rate', 'compare', 'download', 'schedule'} <= loan.ids
+assert loan.dialogs == 2
+print('Checked',len(pages),'pages, local assets, link targets and control IDs.')

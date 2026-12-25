@@ -23,29 +23,49 @@
 <meta property="og:url" content="https://highschool-finance.com/quiz.html">
 <meta property="og:image" content="https://highschool-finance.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/design.css">
 </head>
 <body data-root="" data-page="quiz">
 
 <header class="site-header">
-  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-  <a class="logo" href="index.html"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Teen Money <em>Lab</em></a>
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
   <nav class="top-links" aria-label="Main">
-    <a href="lessons.html" data-page="lessons">Lessons</a><a href="tools.html" data-page="tools">Tools</a><a href="quiz.html" data-page="quiz">Quiz</a><a href="ask-ai.html" data-page="ask-ai">Ask AI</a><a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="tools.html" data-page="tools">Tools</a>
+    <a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="lessons.html" data-page="lessons">Lessons</a>
+    <a href="scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="quiz.html" data-page="quiz">Money quiz</a>
   </nav>
 </header>
 
-<main class="page">
-  <div id="quiz-intro">
-    <h1>Money Quiz</h1>
-    <p class="lede">12 real-life questions — 3 from each part, drawn from a bank of 36. One at a time, with an explanation after each. A new mix every time.</p>
-    <button class="btn btn-primary" id="quiz-start" style="margin-top:28px">Start the quiz <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-  </div>
-  <div id="quiz-app" aria-live="polite"></div>
+<main class="quiz-layout">
+  <section class="quiz-banner">
+    <div class="quiz-about">
+      <p class="quiz-label">Money quiz</p>
+      <h1>Test your <em>money</em> skills.</h1>
+      <p>Try 12 real-life questions, three per topic. Get an explanation after every answer.</p>
+    </div>
+  </section>
+  <section class="quiz-play" aria-label="Money quiz">
+    <h1>Money quiz</h1>
+    <div id="quiz-intro">
+      <h2>Ready to play?</h2>
+      <p class="lede">Get a new mix from 36 questions each time. Take as long as you like.</p>
+      <button class="btn btn-primary" id="quiz-start">Start the quiz →</button>
+    </div>
+    <div id="quiz-app" aria-live="polite"></div>
+  </section>
+  <aside class="quiz-score" aria-label="Quiz scores">
+    <div class="quiz-note">
+      <p>Correct answers by topic</p>
+      <div id="scoreboard" aria-live="polite"></div>
+    </div>
+  </aside>
 </main>
 
 <footer class="site-footer">© Teen Money Lab<span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span>For learning, not financial advice</footer>
@@ -151,10 +171,23 @@
   };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
+  const displayParts = ['invest','save','make','protect'].map(k => PARTS.find(([key]) => key === k));
+  function updateScoreboard() {
+    const rows = displayParts.map(([key, name]) => {
+      const row = el('div', '', name);
+      row.dataset.accent = key;
+      row.append(el('b', '', `${score[key] || 0} / 3`));
+      return row;
+    });
+    document.getElementById('scoreboard').replaceChildren(...rows);
+  }
+  updateScoreboard();
+
   function start() {
     questions = PARTS.flatMap(([key, name]) => shuffle(QB[key]).slice(0, 3).map(q => ({ ...q, key, name })));
     at = 0;
     score = { make:0, save:0, invest:0, protect:0 };
+    updateScoreboard();
     intro.hidden = true;
     show();
   }
@@ -182,6 +215,7 @@
       b.addEventListener('click', () => {
         const ok = i === q.c;
         if (ok) score[q.key]++;
+        updateScoreboard();
         opts.forEach((x, j) => {
           x.disabled = true;
           if (j === q.c) { x.classList.add('right'); x.prepend('✓ '); }
@@ -197,6 +231,7 @@
     });
     body.append(...shuffle(opts), fb, next);
     app.append(top, track, body);
+    opts[0].focus({preventScroll:true});
   }
 
   function finish() {
@@ -207,7 +242,7 @@
     app.replaceChildren();
     app.append(el('p', 'result-label', 'Your score'), el('p', 'score-big', `${total} / ${questions.length}`), el('p', 'score-msg', msg));
     const list = el('ul', 'breakdown');
-    PARTS.forEach(([key, name, link]) => {
+    displayParts.forEach(([key, name, link]) => {
       const li = el('li');
       li.dataset.accent = key;
       li.append(name, el('b', '', `${score[key]} / 3`));
@@ -221,6 +256,7 @@
     back.href = 'lessons.html';
     actions.append(again, back);
     app.append(list, actions);
+    again.focus({preventScroll:true});
   }
 
   document.getElementById('quiz-start').addEventListener('click', start);

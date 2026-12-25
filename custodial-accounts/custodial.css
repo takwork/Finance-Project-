@@ -1,0 +1,80 @@
+@scope (.family) to (.drawer, .site-header, .site-footer) {
+/* Custodial guide and its interactive examples */
+:scope.family-guide h1{font-size:clamp(1.95rem,9.3vw,3.78rem)}
+:scope.family-guide .intro{max-width:37rem}
+:scope.family-guide .four .gifts .tile-name{font-size:clamp(1.28rem,5.3vw,2rem)}
+.content p,.inner p{overflow-wrap:anywhere}
+.faq .inline{margin-top:.72rem;padding:.4rem 0}
+.content small{display:block;margin-top:.7rem;font-size:.91rem;color:var(--low)}
+:scope.family-guide .age-check,:scope.family-guide .gift-demo{padding:1.08rem;background:#f4f8f7;border-radius:1rem;margin-top:1.12rem}
+:scope.family-guide .age-check h3,.gift-demo h3{font-size:1.18rem;line-height:1.25}
+.age-check h3+p{margin-top:.32rem}
+.age-check .input-label{display:block;font-weight:700;margin:1rem 0 .36rem}
+.age-check .choose{background:#deebe7}
+.age-check .age-answer{padding:1rem 0 0;margin-top:1.05rem;border-top:1px solid #cbded9}
+.age-check .age-answer strong,.gain strong{display:block;font-size:clamp(1.43rem,6.3vw,1.9rem);letter-spacing:-.047em;line-height:1.18;margin-top:.22rem}
+.age-check+h3{margin-top:1.3rem}
+.age-check+h3+p{margin-top:.4rem}
+:scope.family-guide .gift-demo{background:#f6f5fc}
+.gift-demo .choose{margin:.8rem 0;background:#e7e4f5}
+.gift-demo .choose button[aria-pressed="true"]{color:#513682}
+.gift-demo #cost-note{line-height:1.44}
+.sale,.legend,.progress{display:flex;flex-wrap:wrap;gap:.2rem .6rem;justify-content:space-between;align-items:center;font-weight:700}
+.sale{margin-top:1rem}
+.sale output{font-size:1.3rem;letter-spacing:-.04em;color:#513682}
+#sale{display:block;width:100%;margin:.06rem 0 .5rem;accent-color:#624596;cursor:pointer;padding:0;height:2.4rem;touch-action:pan-y}
+.split{height:.8rem;background:#07856a;border-radius:2rem;overflow:hidden}
+#cost-part{height:100%;background:#8162bc}
+.legend{font-size:.9rem;color:#35434a;font-weight:400;margin:.4rem 0 1rem}
+.legend span{display:flex;gap:.26rem;align-items:center}
+.legend span:before{content:"";background:#07856a;width:.55rem;height:.55rem;border-radius:50%}
+.legend span:first-child:before{background:#8162bc}
+:scope.family-guide .legend span:first-child strong{color:#543886}
+.gain{border-top:1px solid #dcd7eb;padding-top:.8rem;font-variant-numeric:tabular-nums}
+.gain span{display:block;margin-top:.2rem;font-size:.95rem}
+.progress button{min-height:2.75rem;color:var(--teal);text-decoration:underline;text-underline-offset:.2rem}
+.progress button:disabled{color:#687874;text-decoration:none;cursor:default}
+progress{display:block;accent-color:var(--teal);width:100%;height:.72rem;margin-top:.14rem;border:0;border-radius:.5rem;overflow:hidden}
+progress::-webkit-progress-bar{background:#deeae8}
+progress::-webkit-progress-value{background:var(--teal)}
+.steps label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.steps label>span>span{display:block;color:var(--low);margin-top:.22rem;line-height:1.44}
+.steps input{cursor:pointer;flex:none;accent-color:var(--teal);width:1.24rem;height:1.24rem;margin:.09rem 0 0}
+:scope.family-guide .steps label>span>strong{font-size:1.05rem;line-height:1.3;color:var(--ink)}
+:scope.family-guide .steps label input:checked+span>strong{color:var(--teal);text-decoration:line-through}
+@media(max-width:23rem){:scope.family-guide .age-check,:scope.family-guide .gift-demo{padding:.8rem}:scope.family-guide .four .gifts .tile-name{font-size:1.18rem}.legend{font-size:.86rem}}
+@media(min-width:40rem){:scope.family-guide .age-check,:scope.family-guide .gift-demo{padding:1.3rem 1.42rem}:scope.family-guide .four button{min-height:9.65rem}}
+
+/* 2026 federal investment income illustration */
+:scope.family-guide .four .taxes{--bg:#ccf1ee;--copy:#174946;--text:#005f58}
+.four .taxes strong{color:var(--text)}
+.four .tile-name{text-wrap:balance}
+.income-demo{background:#f4f8f7;padding:1rem 1.1rem;border-radius:1rem}
+.income-head,.income-fields label,.income-total,.band{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.income-head h3{font-size:1.15rem}
+.income-head button{font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:.2rem;min-height:2.75rem}
+:scope.family-guide .content .income-head+p{font-size:.96rem;line-height:1.4;margin:.05rem 0 1rem}
+.income-fields label{font-weight:700;line-height:1.24;margin-top:.6rem}
+.income-fields label span{display:flex;gap:.25rem;align-items:center;border:1px solid #a5bfb6;background:white;flex:none;width:7rem;color:#506e69;padding:0 .6rem;border-radius:.62rem}
+.income-fields input{font-weight:700;color:var(--ink);padding:0;min-width:0;width:100%;height:2.65rem;border:0;outline-offset:0;text-align:right;font-variant-numeric:tabular-nums}
+.income-fields label span:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.income-fields input:focus{outline:none}
+.income-fields label span:has([aria-invalid="true"]){border:2px solid #a13824}
+:scope.family-guide #tax-error{color:#8a2e22;margin-top:.55rem;font-size:.97rem}
+.income-total,.band{font-weight:700;flex-wrap:wrap;line-height:1.25;font-variant-numeric:tabular-nums}
+.income-total{margin-top:.94rem;border-top:1px solid #c1d6d0;padding-top:.95rem}
+.income-total strong{font-size:1.45rem;letter-spacing:-.04em}
+.bands{margin:.7rem 0 .55rem;display:flex;height:.68rem;overflow:hidden;border-radius:1rem;background:#dce5e2}
+.bands i,.band::before{background:#3c7bd2}
+.bands i:nth-child(2),.band+.band::before{background:#00826a}
+.bands i:nth-child(3),.band+.band+.band::before{background:#9162bc}
+.band{padding:.45rem 0}
+.band::before{content:"";width:.62rem;height:.62rem;border-radius:50%;flex:none}
+.band span{flex:1;min-width:8rem}
+.band small{margin-top:.18rem;font-weight:400}
+.band strong{margin-left:auto}
+@media(min-width:37rem){.income-demo{padding:1.16rem 1.4rem}.income-fields label span{width:9rem}}
+@media(max-width:36.99rem) and (min-width:21rem){:scope.family-guide .four .gifts .tile-name{max-width:12ch}}
+@media(max-width:23rem){.income-demo{padding:.82rem}.income-fields label span{width:6rem}.income-fields label{font-size:.95rem}.income-fields input{font-size:1rem}}
+
+}
