@@ -76,14 +76,15 @@
 <main class="wrap landing">
   <div class="welcome">
     <h1>Money skills for <em>real life.</em></h1>
-    <p>Pick a topic and try a short lesson.</p>
-    <div class="entry-links">
-      <a class="start-course" href="learn/make-jobs.html">Start learning →</a>
-      <a href="lessons.html">All 12 lessons</a>
-      <a href="#parents" class="jump">For parents</a>
+    <p id="home-intro">Pick a topic and try a short lesson.</p>
+    <div class="home-tabs" role="tablist" aria-label="Learning resources" hidden>
+      <button id="lessons-tab" role="tab" aria-controls="lessons" aria-selected="true">All lessons</button>
+      <button id="parents-tab" role="tab" aria-controls="parents" aria-selected="false" tabindex="-1">For parents</button>
     </div>
   </div>
-  <div class="home-layout"><section class="topics" id="lessons" aria-label="All 12 lessons"><details name="course" class="topic earn" id="earn"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Earn</h2><p>Jobs, paychecks and taxes</p></div><i class="plus" aria-hidden="true"></i></summary>
+  <div class="home-layout">
+  <section class="topics" id="lessons" aria-label="All 12 lessons">
+<details name="course" class="topic earn" id="earn"><summary><span class="glyph" aria-hidden="true"></span><div><h2>Earn</h2><p>Jobs, paychecks and taxes</p></div><i class="plus" aria-hidden="true"></i></summary>
 <div><a class="sub" data-lesson-id="make-jobs" href="learn/make-jobs.html">Jobs &amp; paychecks<small>Lesson 1</small></a>
 <a class="sub" data-lesson-id="make-taxes" href="learn/make-taxes.html">Tax basics<small>Lesson 2</small></a>
 <a class="sub" data-lesson-id="make-hustles" href="learn/make-hustles.html">Side hustles<small>Lesson 3</small></a>
@@ -103,8 +104,9 @@
 <a class="sub" data-lesson-id="protect-insurance" href="learn/protect-insurance.html">Insurance<small>Lesson 2</small></a>
 <a class="sub" data-lesson-id="protect-secure" href="learn/protect-secure.html">Scams &amp; identity theft<small>Lesson 3</small></a>
 </div></details>
-</section><aside class="side">
-<section id="parents" tabindex="-1" class="special">
+</section>
+<section class="side" id="parents">
+<div class="special">
   <h2>For parents of high schoolers</h2>
   <a class="account-logo" href="trump-accounts/index.html">
     <img src="assets/trump-account.png" alt="" width="52" height="52">
@@ -115,8 +117,8 @@
     <strong>Custodial accounts</strong>
     <small>If I give my teen stock, when do they take control?</small>
   </a>
+</div>
 </section>
-</aside>
 </div>
   <nav class="more" aria-label="More to explore">
     <p class="more-label">More to explore</p>
