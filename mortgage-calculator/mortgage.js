@@ -375,7 +375,7 @@
     'loan-intro':'Adjust the price, down payment and loan term to estimate your monthly payment and insurance.',
     'price-label':'Car price',
     'edit-costs':'Edit car insurance',
-    'loan-note':'Sample fixed-rate car loan. The estimate excludes taxes, fees, fuel and maintenance.',
+    'loan-note':'Sample fixed-rate car loan for learning only. This estimate excludes taxes, fees, fuel and maintenance. A lender’s quote may differ.',
     'schedule-note':'Principal includes extra payments. Monthly car insurance is separate from the loan payment.'
   };
   const homeText=Object.fromEntries(Object.keys(carText).map(id=>[id,$(id).textContent]));
