@@ -1,0 +1,154 @@
+@font-face{font-family:DM;src:url(dm/DMSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:DM;src:url(dm/DMSans_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(mono/DMMono_400Regular.ttf);font-display:swap}
+@font-face{font-family:Hand;src:url(note/Caveat_700Bold.ttf);font-weight:700;font-display:swap}
+
+:root { --font:DM,system-ui,sans-serif; --header-height:74px; }
+:root:not([data-theme=dark]) { --ink:#12274d; --ink-2:#425573; --line:#dbe3f2; --bg:white; --blue-700:#153eae; --blue-600:#1e4ed0; }
+html { scroll-padding-top:calc(var(--header-height) + 15px); }
+.site-header { min-height:var(--header-height); background:var(--surface); border-bottom:1px solid var(--line); }
+.site-header .logo { font-size:21px;letter-spacing:-.05em;gap:6px;white-space:nowrap; }
+.site-header .logo em { color:var(--blue-700);font-style:normal; }
+.site-header .menu-btn,.theme-btn { font:24px/1 system-ui;color:var(--ink); }
+.top-links { gap:6px;align-items:center; }
+.top-links a[data-page=index] {display:grid;place-items:center;width:42px;height:42px;padding:0;color:var(--blue-700)}
+.top-links a[data-page=index]:is(:hover,[aria-current]) {background:var(--blue-50);border-radius:10px}
+.top-links a { padding:10px; font-weight:700; }
+.top-links a[aria-current] { color:var(--blue-700);background:none;text-decoration:underline 2px;text-underline-offset:7px; }
+.top-links a[data-page=quiz] { color:white;background:#1e4ed0;border-radius:10px;padding-inline:16px; box-shadow:0 2px #153eae; }
+.top-links a[data-page=quiz]:hover {background:#14399f}
+@media(min-width:1000px) and (max-width:1160px) {
+ .site-header {gap:5px;padding-inline:10px}
+ .top-links a {padding-inline:6px}
+ .hdr-progress .dp-track {display:none}
+}
+@media(max-width:999px) {
+ :root { --header-height:62px; }
+ .site-header {grid-template-columns:44px 1fr auto 40px;gap:4px}
+ .site-header .logo {font-size:18px;justify-self:start}
+ .top-links {display:flex}
+ .top-links a:not([data-page=index]) {display:none}
+ .top-links a[data-page=index] {display:grid;place-items:center;min-height:42px;padding:0 10px;font-size:15px;color:var(--blue-700);background:var(--blue-50);border-radius:10px;text-decoration:none}
+
+}
+@media(max-width:360px) {
+ .site-header {padding-inline:5px;gap:1px}
+ .site-header .logo {font-size:16px;gap:4px}
+ .site-header .logo img {width:28px}
+}
+#sources { background:none;border:0;color:inherit;cursor:pointer;font:inherit;text-decoration:underline; }
+.notebook #pop { margin:auto; }
+.notebook .dir-row { text-decoration:none; }
+.notebook .is-done .tool-name:before,.topic .is-done:before {content:'✓ ';color:var(--green-700)}
+.notebook .progress-box {margin:15px 0;}
+.notebook .slip-graph,.notebook .graph {color:#12274d;}
+.notebook .filter {flex-wrap:wrap}
+.notebook .lookup input {background:transparent}
+.notebook .lookup input:focus {outline:none}
+.notebook .lookup:focus-within {outline:3px solid var(--blue-500)}
+.notebook .dir-row:focus-visible {outline-offset:-4px}
+
+/* The course keeps its original order and math. Topic colors match the directories. */
+[data-accent=make] {--acc:var(--blue-600);--acc-strong:var(--blue-700);--acc-bg:var(--blue-50);--acc-line:var(--blue-100)}
+[data-accent=save] {--acc:var(--teal-600);--acc-strong:var(--teal-700);--acc-bg:var(--teal-50);--acc-line:var(--teal-100)}
+[data-accent=invest] {--acc:#7349bb;--acc-strong:#6135a7;--acc-bg:#f4efff;--acc-line:#dfd3f5}
+[data-theme=dark] [data-accent=invest] {--acc:#bd9aff;--acc-strong:#ceb2ff;--acc-bg:#302449;--acc-line:#564477}
+.parts-page,body[data-page=about],body[data-page=feedback] {
+  background-image:linear-gradient(90deg,#5378ca14 1px,transparent 1px),linear-gradient(#5378ca14 1px,transparent 1px);
+  background-color:var(--bg);background-size:24px 24px;
+}
+.parts-page .part,.quiz-play #quiz-intro,.quiz-play #quiz-app:not(:empty),:is([data-page=about],[data-page=feedback]) main {
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #2546780a;
+}
+:is([data-page=about],[data-page=feedback]) main {margin-block:28px;width:min(92%,42rem);padding:clamp(20px,4vw,40px);flex:none}
+.parts-page .part-head,.quiz-label {font:700 1.55rem/1.2 Hand,cursive;color:var(--acc-strong)}
+.parts-page .part-nav {top:var(--header-height)}
+.parts-page .tool-title,.parts-page #plan,.parts-page #sorter,.parts-page #loan {scroll-margin-top:65px}
+.parts-page h1,.page h1 {letter-spacing:-.05em}
+.quiz-layout {display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.quiz-banner,.quiz-score {grid-area:1/1}
+.quiz-banner {
+  display:grid;align-items:center;min-height:190px;padding:20px max(3%,calc((100% - 70rem)/2));background-color:var(--blue-50);
+  background-image:linear-gradient(90deg,#5378ca17 1px,transparent 1px),linear-gradient(#5378ca17 1px,transparent 1px);background-size:24px 24px;
+}
+.quiz-about {max-width:51%;line-height:1.4}
+.quiz-about h1,.quiz-play h1 {font-size:clamp(1.95rem,3.64vw,3rem);letter-spacing:-.06em;line-height:1.08;margin:4px 0 16px;color:var(--blue-700)}
+.quiz-about em {font-style:normal;text-decoration:underline wavy #f86536 3px;text-underline-offset:6px}
+.quiz-score {align-self:center;margin-inline:auto;width:min(94%,70rem);padding-block:20px}
+.quiz-note {margin-left:auto;width:min(44%,29rem);background:var(--surface);position:relative;transform:rotate(-1.25deg);border-radius:5px;box-shadow:0 7px 18px #163d9314;padding:17px}
+.quiz-note:before {content:"";position:absolute;left:38%;width:24%;height:21px;top:-11px;transform:rotate(4deg);background:#ffdb8399}
+.quiz-note p {font: .82rem Mono,monospace;color:var(--ink-2);text-transform:uppercase}
+#scoreboard {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+#scoreboard div {display:flex;justify-content:space-between;padding:8px;border-radius:8px;background:var(--acc-bg);color:var(--acc-strong);font-weight:bold}
+#scoreboard b {font: .9rem Mono,monospace}
+.quiz-play {width:min(92%,46rem);margin:32px auto 48px}
+.quiz-play h1 {display:none}
+.quiz-play #quiz-intro,.quiz-play #quiz-app:not(:empty) {padding:clamp(16px,3vw,32px)}
+.quiz-play [hidden] {display:none}
+#quiz-start {margin-top:22px}
+@media(max-width:760px) {
+ .quiz-layout {display:block}
+ .quiz-banner,.quiz-note:before {display:none}
+ .quiz-play {margin:18px auto 0}
+ .quiz-play h1 {display:block;font-size:1.82rem;color:var(--ink)}
+ .quiz-score {width:min(92%,46rem)}
+ .quiz-note {width:100%;padding:0;transform:none;box-shadow:none;background:transparent;font-size:.92rem}
+}
+.family .field {margin:0}
+.family .row {min-height:auto}
+.family.mortgage-page dialog {margin:auto}
+.family main {flex:1}
+.family .site-header {color:var(--ink)}
+.family .site-header,.notebook .site-header {line-height:normal}
+.family .drawer,.notebook .drawer {line-height:1.35}
+
+/* The graph-paper examples and printed statements retain their paper colors. */
+html[data-theme=dark] body:is(.family,.notebook),[data-theme=dark] .landing {
+ --ink:#e6edff; --text:#c4d1ea; --low:#bdd2d5; --muted:#bdd2d5; --teal:#76e3c7; --mint:#134039;
+ --blue:#9ebeff; --royal:#99baff; --navy:#e6edff; --gray:#b9cbe5; --green:#62deb6;
+ --rule:#30425b; --line:#33445d; --wash:#1b2c48;
+ color:var(--ink); background:var(--bg);
+}
+[data-theme=dark] .notebook :is(.graph,.slip-graph) {
+ color-scheme:light;--ink:#12274d;--royal:#1e4ed0;--blue:#153eae;--text:#425573;--line:#dbe3f2;--wash:#eef4ff;
+}
+[data-theme=dark] .notebook :is(.directory .lookup,.paper-list,.prompt-card,#practice .dir-row,#pop,.dialog-head,#pop textarea,.answers button,.privacy,.empty) {
+ background:var(--surface);color:var(--ink);border-color:var(--line)
+}
+[data-theme=dark] .notebook :is(.paper-list>*,.filter button) {border-color:var(--line)}
+[data-theme=dark] .notebook :is(.filter button,.filter button span,.tool-name,.read,.entry p,.text-btn,#count,.topic-mini,.tag,.editlabel,#close) {color:var(--ink)}
+[data-theme=dark] .notebook .directory .lookup input::placeholder {color:var(--text)}
+[data-theme=dark] .notebook :is(.dir-row:hover,.prompt-card:hover,.paper-list summary:hover,.paper-list details[open]>summary,.result,.answers button.correct) {background:var(--soft);color:var(--ink)}
+[data-theme=dark] .notebook .graph .tag {color:#22469e}
+[data-theme=dark] .notebook .topic-mini {background:var(--soft)}
+[data-theme=dark] .notebook .folder h3 {color:var(--tone)}
+[data-theme=dark] .notebook .result strong {color:var(--ink)}
+[data-theme=dark] .landing .side .special strong {color:var(--teal)}
+[data-theme=dark] .landing .topic .sub {color:#12274d}
+[data-theme=dark] .landing .topic summary h2 {color:var(--ink)}
+[data-theme=dark] .landing .welcome em:after {background:#276655}
+[data-theme=dark] .family :is(.four button,.focus,.takeaway,.estimate,.deadline,.age-answer,.gain,.safety,.choose,.banner,.compare-banner,.mini,.chips) {
+ color-scheme:light; --ink:#15282c;--low:#4a6168;--teal:#006450;--navy:#102141;--gray:#425573;--blue:#153eae;--mint:#e3f5ed;color:var(--ink);
+}
+[data-theme=dark] .family :is(dialog:not(.drawer),.sheet-top,.dialog-head,.dialog-actions,.inputs,.results,.explore,.box,.x,.stepped button,.subtle,.outline,input,select) {background-color:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme=dark] .family :is(.box input,.field input) {background:var(--soft);color:#e6edff}
+[data-theme=dark] .family .solid {background:#225cec;color:white}
+[data-theme=dark] .family :is(.four button,.focus,.takeaway) strong {color:#133963}
+html:has(dialog[open]) {overflow:hidden}
+.mortgage-page .mini {top:var(--header-height)}
+.mortgage-page .results {top:calc(var(--header-height) + 14px)}
+[data-theme=dark] .notebook .graph.ai textarea {background-color:white;color:#12274d}
+[data-theme=dark] .family-guide :is(.age-check,.gift-demo,.income-demo,.calculator,.case,.close,.deadline,.takeaway,.focus,.gain,.age-answer,.estimate) {
+ color-scheme:light;--ink:#15282c;--low:#344e54;--teal:#006450;--mint:#e3f5ed;color:var(--ink);
+}
+[data-theme=dark] .family-guide :is(.inner,.content) p {color:var(--low)}
+[data-theme=dark] .family-guide .income-demo input {background:white;color:#15282c}
+[data-theme=dark] .mortgage-page :is(.breakdown dt,.ends,.ends button,.term-options span,.metrics span,.option summary,.chips button,.example-note,.method,.timeline-head small,.stack+dl,.result-main button) {color:#c6d8f5}
+[data-theme=dark] .mortgage-page :is(.ideas button,.term-options input:checked+span,.chips [aria-pressed=true],.result-top,th) {color:#142950;--navy:#142950;--gray:#425573}
+[data-theme=dark] .notebook .entry p+p {background:var(--soft)}
+[data-theme=dark] .notebook .entry b {color:var(--royal)}
+[data-theme=dark] .notebook .filter button:hover {background:#24498e}
+[data-theme=dark] .notebook :is(.prompt-card:hover,.dir-row:hover) {outline:2px solid var(--royal);outline-offset:-2px}
+[data-theme=dark] .notebook .paper-list summary .ico {color:var(--royal)}
+[data-theme=dark] .mortgage-page .range {background:transparent}
+[data-theme=dark] .mortgage-page .option summary strong {color:#bcd3fc}

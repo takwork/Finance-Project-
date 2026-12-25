@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>try{if(localStorage.getItem('tml2-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <link rel="canonical" href="https://highschool-finance.com/custodial-accounts/">
+    <link rel="icon" href="../favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Custodial accounts for families | Teen Money Lab</title>
+    <meta name="description" content="A guide for parents of high schoolers to UGMA and UTMA brokerage accounts. Compare a cash gift with gifted stock and check when control changes hands.">
+    <link rel="stylesheet" href="guide.css">
+    <link rel="stylesheet" href="custodial.css">
+    <script defer src="income.js"></script>
+    <script defer src="custodial.js"></script>
+  <link rel="stylesheet" href="../assets/design.css">
+</head>
+  <body class="family family-guide" data-page="custodial-accounts" data-root="../">
+    <header class="site-header">
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
+  <nav class="top-links" aria-label="Main">
+    <a href="../index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="../tools.html" data-page="tools">Tools</a>
+    <a href="../glossary.html" data-page="glossary">Glossary</a>
+    <a href="../ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="../lessons.html" data-page="lessons">Lessons</a>
+    <a href="../scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="../quiz.html" data-page="quiz">Money quiz</a>
+  </nav>
+</header>
+
+    <main>
+  <h1>Custodial accounts</h1>
+  <p class="intro">Invest for your teen with a UGMA or UTMA brokerage account. The money can go toward more than college.</p>
+  <section class="four" aria-label="Custodial account highlights">
+    <button type="button" class="basic" data-open="ownership">
+      <span class="tile-name">How it works</span><i class="plus" aria-hidden="true"></i>
+      <span>Who owns the money and <strong>when does control change?</strong></span>
+    </button>
+    <button type="button" class="taxes" data-open="tax">
+      <span class="tile-name">Kiddie Tax</span><i class="plus" aria-hidden="true"></i>
+      <span>How could a lower tax rate help on the first <strong>$2,700</strong>?</span>
+    </button>
+    <button type="button" class="gifts" data-open="gifts">
+      <span class="tile-name">Gifting cash &amp; stocks</span><i class="plus" aria-hidden="true"></i>
+      <span>Compare the gains on two <strong>$19,000 gifts.</strong></span>
+    </button>
+    <button type="button" class="setup" data-open="setup">
+      <span class="tile-name">Setup</span><i class="plus" aria-hidden="true"></i>
+      <span>Follow <strong>four steps</strong> to open and fund an account.</span>
+    </button>
+  </section>
+  <section class="faq" aria-labelledby="faq-label">
+    <div class="faq-heading">
+      <h2 id="faq-label">Frequently asked questions</h2>
+      <button type="button" id="expand" aria-controls="questions">Expand all</button>
+    </div>
+    <div id="questions">
+      <details class="question">
+        <summary>What do UGMA and UTMA mean?</summary>
+        <div class="inner"><p>UGMA stands for the Uniform Gifts to Minors Act. UTMA stands for the Uniform Transfers to Minors Act. These state laws let an adult manage a child’s property. A UTMA can generally hold a wider range of assets.</p><p>For a brokerage account, ask which types of investments the firm accepts. This guide covers <strong>taxable custodial brokerage accounts</strong>. A custodial Roth IRA has different rules.</p></div>
+      </details>
+      <details class="question">
+        <summary>Can I take a gift back or switch children?</summary>
+        <div class="inner"><p><strong>No.</strong> Once you complete the gift, the money or investments belong to that child. Keep each child’s property separate. If your plans change, you can choose where to put future gifts.</p></div>
+      </details>
+      <details class="question">
+        <summary>Can I give more than $19,000?</summary>
+        <div class="inner"><p><strong>Yes.</strong> There’s no annual UGMA or UTMA contribution cap. In 2026 the federal annual gift tax exclusion is <strong>$19,000 per giver, per recipient</strong> for qualifying present-interest gifts. Combine gifts from the same person to the same child across accounts.</p><p>For example, if you give $12,000 in cash and $9,000 in shares to one child, your total is $21,000. You would generally file <strong>Form 709</strong> for the year. Filing doesn’t necessarily mean you owe gift tax.</p><p>Two parents may each use their own exclusion. If one parent makes the whole gift and the couple elects to split it, consent and gift tax reporting rules apply.</p></div>
+      </details>
+      <details class="question">
+        <summary>Can I transfer stock I already own?</summary>
+        <div class="inner"><p>Ask the receiving broker whether it accepts the shares <strong>in kind</strong>. That means transferring the shares directly without selling them. Record your purchase date, adjusted cost and the value on the day of the gift.</p><p>For appreciated stock, the child generally uses your adjusted cost to calculate a gain. Special rules apply if the stock was worth less than your cost when you gave it.</p><button class="inline" type="button" data-open="gifts">Compare cash and stock gifts</button></div>
+      </details>
+      <details class="question">
+        <summary>Can we spend the money before the handover?</summary>
+        <div class="inner"><p>The custodian generally can use the funds <strong>only for that child’s benefit</strong>. An optional summer program might qualify. A family vacation for everyone would not qualify as a single expense for that child.</p><p>Check your state’s rules and keep receipts. In California, spending must be in addition to legally required support. Some restricted transfers require a court order.</p></div>
+      </details>
+      <details class="question">
+        <summary>When does the kiddie tax apply?</summary>
+        <div class="inner"><p>In 2026, your child can have up to <strong>$2,700 in unearned income</strong> before your higher federal tax rate may apply. For a dependent with only investment income, the standard deduction generally covers the first $1,350. The next $1,350 is taxed at the child’s rates.</p>
+        <p>For the $2,700 threshold, add up taxable interest, dividends, net realized gains and other unearned income across all accounts. If the total exceeds $2,700, check Form 8615.</p>
+<p>Use the child’s age at the end of the year.</p><ul><li><strong>Under 18</strong> meets the age test.</li><li><strong>Age 18</strong> meets it if earned income is no more than half their support.</li><li><strong>Ages 19–23</strong> meet it if they are full-time students and earned income is no more than half their support.</li></ul>
+<p>The rule applies only if the child is required to file, has a living parent at year-end and does not file a joint return. Some net unearned income may be taxed at a parent’s higher rate. Changing the handover age doesn’t change this test.</p><button type="button" class="inline" data-open="tax">Try the investment income example</button></div>
+      </details>
+      <details class="question">
+        <summary>Does my teen need a tax return?</summary>
+        <div class="inner"><p>It depends on their income and filing requirements. <strong>Taxable dividends can count even when reinvested.</strong> Your teen may need a return even if no cash leaves the account.</p><p>If the only income is qualifying interest and dividends, including capital gain distributions, a parent may be able to use <strong>Form 8814</strong> if all conditions are met. A gain from selling individual shares doesn’t qualify for that election.</p></div>
+      </details>
+      <details class="question">
+        <summary>Can I keep managing it after the handover?</summary>
+        <div class="inner"><p><strong>Your authority as custodian ends.</strong> The new adult may need to complete brokerage paperwork. They can give you separate permission to help manage the account if the broker allows it. They decide how to use the money.</p></div>
+      </details>
+      <details class="question">
+        <summary>How does it affect financial aid?</summary>
+        <div class="inner"><p>When the FAFSA asks for assets, an ordinary UGMA or UTMA brokerage account belongs among <strong>the student’s assets</strong>, even if a parent manages it. This can affect need-based aid.</p><p>Check the instructions for the student’s application year. The 2027–28 FAFSA covers these accounts on page 23.</p></div>
+      </details>
+      <details class="question">
+        <summary>How is this different from a 529 plan?</summary>
+        <div class="inner"><p>A custodial account can cover a range of expenses for the child. The investments are taxable, and the child eventually controls the account.</p><p>A <strong>parent-owned 529</strong> is designed for education. The account owner generally keeps control, and earnings can come out free of federal tax when used for qualified expenses. In a custodial brokerage account, spending sale proceeds on tuition doesn’t erase a taxable gain.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <details><summary>Sources and state rules</summary><div class="inner">
+    <a href="https://syndication.finra.org/content/ways-invest-children" target="_blank" rel="noopener noreferrer">FINRA · Ways to invest for children</a>
+    <a href="https://www.finra.org/rules-guidance/notices/20-07" target="_blank" rel="noopener noreferrer">FINRA · When a custodian’s authority ends</a>
+    <a href="https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=4.&amp;lawCode=PROB&amp;part=9." target="_blank" rel="noopener noreferrer">California Probate Code · §§ 3909–3920.5</a>
+    <a href="https://www.irs.gov/instructions/i709" target="_blank" rel="noopener noreferrer">IRS · Annual gift exclusion and Form 709</a>
+    <a href="https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/property-basis-sale-of-home-etc/property-basis-sale-of-home-etc" target="_blank" rel="noopener noreferrer">IRS · Cost basis of gifted property</a>
+    <a href="https://www.irs.gov/publications/p551" target="_blank" rel="noopener noreferrer">IRS · Publication 551, basis of property received as a gift</a>
+    <a href="https://www.irs.gov/taxtopics/tc409" target="_blank" rel="noopener noreferrer">IRS · Capital gains and losses</a>
+    <a href="https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/stocks-options-splits-traders/stocks-options-splits-traders-2" target="_blank" rel="noopener noreferrer">IRS · Reinvested dividends</a>
+    <a href="https://www.irs.gov/taxtopics/tc553" target="_blank" rel="noopener noreferrer">IRS · Investment income of children and Forms 8615 and 8814</a>
+    <a href="https://www.irs.gov/instructions/i8615" target="_blank" rel="noopener noreferrer">IRS · Instructions for Form 8615</a>
+    <a href="https://www.irs.gov/irb/2025-45_IRB" target="_blank" rel="noopener noreferrer">IRS · 2026 amounts, sections 4.02 and 4.14</a>
+    <a href="https://studentaid.gov/sites/default/files/2027-28-fafsa-form.pdf#page=23" target="_blank" rel="noopener noreferrer">Federal Student Aid · 2027–28 FAFSA, page 23</a>
+    <a href="https://www.irs.gov/taxtopics/tc313" target="_blank" rel="noopener noreferrer">IRS · 529 plans</a>
+    <a href="https://www.schwab.com/custodial-account/custodial-transfer" target="_blank" rel="noopener noreferrer">Schwab · Example of a brokerage handover</a>
+  </div></details>
+  <div class="fine"><span>U.S. guide · Dec 24, 2026</span><span>For educational use</span></div>
+</footer>
+<dialog id="sheet-ownership" aria-labelledby="title-ownership">
+  <div class="sheet-top"><h2 id="title-ownership">How it works</h2><button class="close" type="button" aria-label="Close details" autofocus>×</button></div>
+  <div class="content"><div class="focus"><h3>The gift belongs to your child</h3><p>You decide how to invest it as custodian. <strong>Once given, the money is theirs.</strong></p></div>
+<p>As custodian, you can use the funds <strong>only for that child’s benefit</strong> under the applicable state rules. You can’t take a gift back or give it to a sibling.</p>
+<p>Look for the <strong>age of termination</strong> in your paperwork. At that age, your authority as custodian ends and the child takes control. The broker may need forms.</p>
+<div class="age-check">
+  <h3>When would control change?</h3>
+  <p>Try an example using the age on the paperwork.</p>
+  <span class="input-label">Birth year</span>
+  <div class="choose" role="group" aria-label="Example birth year" id="born">
+    <button type="button" data-year="2009" aria-pressed="true">2009</button>
+    <button type="button" data-year="2010" aria-pressed="false">2010</button>
+  </div>
+  <span class="input-label">Handover age</span>
+  <div class="choose" role="group" aria-label="Example handover age" id="at-age">
+    <button type="button" data-age="18" aria-pressed="true">18</button>
+    <button type="button" data-age="19" aria-pressed="false">19</button>
+    <button type="button" data-age="20" aria-pressed="false">20</button>
+    <button type="button" data-age="21" aria-pressed="false">21</button>
+  </div>
+  <div class="age-answer" aria-live="polite"><span>Control changes on their</span><strong id="when">18th birthday in 2027</strong></div>
+  <small>These buttons illustrate dates. They don’t determine which ages your state allows.</small>
+</div>
+<h3>California example</h3>
+<p>For an ordinary lifetime UTMA gift, the default is <strong>18</strong>. The donor can specify a later age up to <strong>21</strong> when making the gift. Certain transfers by will or trust have different rules, sometimes up to age 25.</p>
+
+<details class="detail"><summary>What can I give and invest in?</summary><div class="inner"><p>You can generally give cash or eligible investments. The child doesn’t need a job. Gift reporting rules can apply even though the account has no annual contribution cap.</p><p>Check your broker’s investment choices. Investments can lose value. Keep purchase records and receipts for money spent for your child.</p></div></details>
+<details class="detail"><summary>What can my teen do now?</summary><div class="inner"><p>In California, a teen age 14 or older can inspect the records at reasonable intervals. Review a statement together, decide on a savings goal and check what forms the brokerage needs at handover.</p><p>You can help after the handover if the adult child authorizes you separately.</p></div></details>
+<p class="takeaway"><strong>Try this together.</strong> Pick one month’s statement. Ask your teen which changes came from deposits, which came from dividends and which came from prices moving.</p>
+  </div>
+</dialog>
+<dialog id="sheet-tax" aria-labelledby="title-tax">
+  <div class="sheet-top"><h2 id="title-tax">Kiddie Tax</h2><button class="close" type="button" aria-label="Close details" autofocus>×</button></div>
+  <div class="content">
+    <div class="focus">
+      <h3>How could your family pay less tax?</h3>
+      <p>If your tax rate is higher than your teen’s, the first <strong>$2,700 of unearned income in 2026</strong> can make a difference. For a dependent with only investment income, the standard deduction generally covers the first <strong>$1,350</strong>. Your teen’s rates apply to the next <strong>$1,350</strong>.</p>
+      <p>For example, if your teen’s only income is a $2,700 long-term gain on stock, the taxable half could qualify for a <strong>0% federal rate</strong>. Interest on a savings account could still be taxable at your teen’s rate.</p>
+    </div>
+    <h3>Why give shares that have grown in value?</h3>
+    <p>You can give your teen shares directly. Suppose you paid <strong>$10,000</strong> for stock now worth <strong>$19,000</strong>. Your teen generally keeps your $10,000 adjusted cost basis. If they later sell for $25,000, their gain is <strong>$15,000</strong>.</p>
+    <p>Once your child controls the account and the kiddie tax no longer applies, selling during a lower-income year early in their career could mean a lower tax rate on that gain than you would pay. Starting a job alone doesn’t end the kiddie tax. If it still applies, some unearned income above $2,700 may be taxed at your higher rate.</p>
+    <section class="income-demo" aria-labelledby="income-title">
+      <div class="income-head"><h3 id="income-title">Try the numbers</h3><button type="button" id="reset-tax">Reset</button></div>
+      <p>Try a 16-year-old dependent with only investment income and the standard deduction. Include income from all accounts.</p>
+      <div class="income-fields">
+        <label>Taxable interest <span>$<input type="text" id="interest" inputmode="decimal" autocomplete="off" value="500" maxlength="15" aria-describedby="tax-help"></span></label>
+        <label>Dividends <span>$<input type="text" id="dividends" inputmode="decimal" autocomplete="off" value="1000" maxlength="15" aria-describedby="tax-help"></span></label>
+        <label>Net realized gains <span>$<input type="text" id="gains" inputmode="decimal" autocomplete="off" value="2500" maxlength="15" aria-describedby="tax-help"></span></label>
+      </div>
+      <small id="tax-help">Enter annual amounts. Use gains on sales, excluding the original investment. Leave a field blank for zero.</small>
+      <p id="tax-error" role="alert" hidden></p>
+      <div id="tax-result" aria-live="polite" aria-atomic="true">
+        <div class="income-total">Total income <strong id="combined">$4,000</strong></div>
+        <div class="bands" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="band"><span>Standard deduction<small>First $1,350</small></span><strong id="covered">$1,350</strong></div>
+        <div class="band"><span>Child’s rates<small>Next $1,350</small></span><strong id="own">$1,350</strong></div>
+        <div class="band"><span>Possible parent rate<small>Over $2,700</small></span><strong id="parent-rate">$1,300</strong></div>
+      </div>
+      <small>These are portions of income. The actual federal tax bill depends on the return. Qualified dividends and long-term gains can receive special rates.</small>
+    </section>
+    <details class="detail"><summary>Which ages and students qualify?</summary><div class="inner">
+      <p>Use the child’s age at year-end.</p>
+      <ul><li><strong>Under 18</strong> meets the age test.</li><li><strong>Age 18</strong> meets it if earned income was no more than half their support.</li><li><strong>Ages 19–23</strong> meet it if they were full-time students and earned income was no more than half their support.</li></ul>
+      <p>Form 8615 generally applies when the age test is met, unearned income is over $2,700, the child must file, at least one parent was alive at year-end and the child does not file jointly. The rule can apply even if nobody claims the child as a dependent.</p>
+      <a href="https://www.irs.gov/taxtopics/tc553" class="inline" target="_blank" rel="noopener noreferrer">Check the IRS rules</a>
+    </div></details>
+    <details class="detail"><summary>What should I include?</summary><div class="inner">
+      <p>Use taxable interest, ordinary dividends including reinvested dividends, and net taxable gains from sales. Count capital gain distributions once in gains. Exclude gifts, tax-exempt interest and increases in value on unsold shares.</p>
+      <p>This federal illustration assumes a dependent child under 18 with a living parent, no joint return and no other income. It excludes wages, loss calculations, itemized deductions and state tax. Use the filing instructions if any of those apply.</p>
+    </div></details>
+  </div>
+</dialog>
+<dialog id="sheet-gifts" aria-labelledby="title-gifts">
+  <div class="sheet-top"><h2 id="title-gifts">Gifting cash &amp; stocks</h2><button class="close" type="button" aria-label="Close details" autofocus>×</button></div>
+  <div class="content"><div class="focus"><h3>What counts as a gain?</h3><p>Selling an investment can create a taxable gain. <strong>Taking out the cash doesn’t tax that gain again.</strong></p></div>
+<div class="gift-demo">
+<h3>Two ways to give $19,000</h3>
+<div class="choose" role="group" aria-label="Type of gift">
+  <button type="button" data-gift="cash" aria-pressed="true">Cash gift</button>
+  <button type="button" data-gift="stock" aria-pressed="false">Gifted stock</button>
+</div>
+<p id="cost-note">You give $19,000 in cash. The custodian invests all of it, so the shares cost $19,000.</p>
+<div class="sale"><label for="sale">Sell all shares for</label><output for="sale" id="sale-label">$25,000</output></div>
+<input id="sale" type="range" min="19000" max="40000" step="500" value="25000" aria-valuetext="$25,000">
+<div class="split" aria-hidden="true"><div id="cost-part"></div></div>
+<div class="legend"><span>Cost basis <strong id="basis">$19,000</strong></span><span>Gain <strong id="profit">$6,000</strong></span></div>
+<div class="gain" role="status" aria-atomic="true"><strong id="gain-total">$6,000 gain</strong><span id="math">$25,000 sale − $19,000 cost basis</span></div>
+<small>The gain is the amount to consider for taxes. Your child’s actual tax bill depends on their return.</small>
+</div>
+<details class="detail"><summary>Why do the gains differ?</summary><div class="inner"><p>Cost basis is the amount subtracted from the sale price to find a gain. Appreciated shares usually keep the giver’s adjusted cost. Their value on gift day can be much higher.</p><p>These examples assume no fees, reinvestments, other adjustments or gift tax paid. Different rules can apply when shares are worth less than the giver’s basis on gift day.</p></div></details>
+<details class="detail"><summary>Is $19,000 the most I can give?</summary><div class="inner"><p><strong>No.</strong> There’s no annual UGMA or UTMA contribution cap. In 2026 the federal annual gift tax exclusion is <strong>$19,000 per giver, per recipient</strong> for qualifying present-interest gifts. Combine gifts from the same person to the same child across accounts.</p><p>For example, if you give $12,000 in cash and $9,000 in shares to one child, your total is $21,000. You would generally file <strong>Form 709</strong> for the year. Filing doesn’t necessarily mean you owe gift tax.</p><p>Two parents may each use their own exclusion. If one parent makes the whole gift and the couple elects to split it, consent and gift tax reporting rules apply.</p></div></details></div>
+</dialog>
+<dialog id="sheet-setup" aria-labelledby="title-setup">
+  <div class="sheet-top"><h2 id="title-setup">Setup checklist</h2><button class="close" type="button" aria-label="Close details" autofocus>×</button></div>
+  <div class="content"><p>Check off each step as you go. No personal details are needed here.</p>
+<div class="progress"><strong id="completed" role="status">0 of 4 steps done</strong><button type="button" id="clear" disabled>Reset</button></div>
+<progress value="0" max="4" aria-label="Setup progress"></progress>
+<div class="steps"><label><input type="checkbox"><span><strong>Choose a brokerage</strong><span>Confirm it offers a taxable UGMA or UTMA account. Compare fees, investment choices and options for transferring shares.</span></span></label><label><input type="checkbox"><span><strong>Confirm the handover age</strong><span>Check the governing state and <strong>record the age when control passes</strong>. For a teen close to 18, ask whether there’s still time to open and fund it.</span></span></label><label><input type="checkbox"><span><strong>Name the custodian and child</strong><span>Use the broker’s secure application for legal names, addresses, birth dates and tax identification numbers. Check who can access the account.</span></span></label><label><input type="checkbox"><span><strong>Fund it and keep records</strong><span>Deposit cash or transfer eligible investments. For shares, keep the original purchase date, adjusted cost and value on the gift date. Check how the money is invested.</span></span></label></div>
+<small>Checks clear when you refresh. Opening or funding an account happens with your brokerage.</small></div>
+</dialog>
+<script src="../assets/site.js"></script>
+</body></html>

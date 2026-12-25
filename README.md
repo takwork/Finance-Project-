@@ -10,15 +10,15 @@ Plain HTML, CSS, and JavaScript — no build step, no backend. Designed for phon
 
 ## Open the site locally
 
-Open `index.html` in any browser. Every page links to the others with relative links, so the whole site works straight from the folder.
+Run `python3 scripts/preview.py` and open [localhost](http://127.0.0.1:8765/). The local server serves the public pages and assets, excludes the reference package and removes the Google Analytics loader in memory. Stop it with Control+C.
 
-To check phone layouts on a laptop, open `phone.html` (a local-only preview tool, not deployed) — it shows any page inside iPhone- and Pixel-sized frames.
+Run `python3 tests/check_pages.py`, `node tests/mortgage.test.cjs` and `node tests/income.test.cjs` for local route, asset and model checks. These checks use Python 3.9+ and Node 18+ without package installation.
 
 ---
 
 ## How the site is organized
 
-12 lessons in four parts — **Earn, Save, Invest, Protect** — plus practice pages.
+Browse topics in **Invest, Save, Earn, Protect** order. The 12-lesson course still starts with Earn and follows the sequence below.
 
 | Part | Lessons (in `learn/`) |
 |------|------------------------|
@@ -49,7 +49,13 @@ lessons.html          all 12 lessons
 tools.html, quiz.html, ask-ai.html, glossary.html,
 scenarios.html, about.html, feedback.html
 learn/*.html          the 12 lessons
-assets/site.css       all styles (design tokens, layouts for phone and laptop)
+assets/site.css       existing course components and layouts
+assets/design.css     typography, shared shell, quiz and theme overrides
+assets/notebook.*     directories, filters, prompts and scenarios
+assets/home.*         homepage disclosures and parent resources
+trump-accounts/       parent guide with contribution and deadline examples
+custodial-accounts/   parent guide with investment income and gift examples
+mortgage-calculator/  Home and Car tabs in Tools, loan comparisons, payment schedule and CSV export
 assets/site.js        menu, lesson navigation, calculators, quick checks
 favicon.svg, og-image.png, robots.txt, sitemap.xml
 ```
@@ -62,11 +68,21 @@ Old links from the previous single-page site (e.g. `/#make-jobs`) are redirected
 
 | Dependency | Source | Used for |
 |------------|--------|----------|
-| [Inter](https://fonts.google.com/specimen/Inter) | Google Fonts | Typography |
+| DM Sans, DM Mono, Caveat | Local assets with OFL licenses | Typography |
 | [Tabler Icons](https://tabler.io/icons) | jsDelivr CDN | Icons |
 | Google Analytics | googletagmanager.com | Page views and a few learning events |
 
 No npm, bundler, or charting library. Hosted on Vercel — pushing to `main` deploys.
+
+---
+
+## Content review for the local redesign
+
+Reviewed December 24, 2026. The [IRS 2026 adjustments](https://www.irs.gov/irb/2025-45_IRB) and [Form 709 instructions](https://www.irs.gov/instructions/i709) support the corrected distinction between an annual gift tax exclusion and an account contribution cap. The income example uses the 2026 deduction and unearned income thresholds. See the guide for the assumptions and state-specific sources.
+
+For Trump Accounts, see [Form 4547](https://www.irs.gov/instructions/i4547), [IRS Notice 2025-68](https://www.irs.gov/pub/irs-drop/n-25-68.pdf), the [provider agreement](https://cdn.robinhood.com/assets/robinhood/legal/trump_account_customer_agreement.pdf#page=36) and [donor guidance](https://trumpaccount.com/us/en/support/articles/donor-gifts/). Specific stock awards, deadlines and Apple Pay availability were left out pending confirmation. Recheck time-sensitive details before publication.
+
+Existing course calculations remain unchanged. Review the debt example’s full final installment and 600-month cutoff, the credit estimate table and month-end savings deadlines separately from the redesign.
 
 ---
 

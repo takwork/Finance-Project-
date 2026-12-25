@@ -23,23 +23,28 @@
 <meta property="og:url" content="https://highschool-finance.com/glossary.html">
 <meta property="og:image" content="https://highschool-finance.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/notebook.css">
+<link rel="stylesheet" href="assets/design.css">
 </head>
-<body data-root="" data-page="glossary">
+<body class="notebook" data-root="" data-page="glossary">
 
 <header class="site-header">
-  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-  <a class="logo" href="index.html"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Teen Money <em>Lab</em></a>
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="index.html"><img src="assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
   <nav class="top-links" aria-label="Main">
-    <a href="lessons.html" data-page="lessons">Lessons</a><a href="tools.html" data-page="tools">Tools</a><a href="quiz.html" data-page="quiz">Quiz</a><a href="ask-ai.html" data-page="ask-ai">Ask AI</a><a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="tools.html" data-page="tools">Tools</a>
+    <a href="glossary.html" data-page="glossary">Glossary</a>
+    <a href="ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="lessons.html" data-page="lessons">Lessons</a>
+    <a href="scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="quiz.html" data-page="quiz">Money quiz</a>
   </nav>
 </header>
 
-<main class="page wide">
+<main>
   <h1>Money glossary</h1>
   <p class="lede">Plain-English meanings for every term on this site.</p>
   <div class="search-wrap">
@@ -49,7 +54,7 @@
   <p class="no-results" aria-live="polite">No matches. Try a shorter word.</p>
 
   <div class="groups cols-2">
-  <section data-term-group data-accent="make">
+  <section data-term-group data-accent="make" data-topic="Earn">
     <h2 class="group-title"><span class="dot"></span>Earning &amp; taxes</h2>
     <dl class="terms">
       <div class="term"><dt>Gross pay</dt><dd>Money you earn before taxes and deductions are taken out.</dd></div>
@@ -62,7 +67,7 @@
     </dl>
   </section>
 
-  <section data-term-group data-accent="save">
+  <section data-term-group data-accent="save" data-topic="Save">
     <h2 class="group-title"><span class="dot"></span>Saving &amp; banking</h2>
     <dl class="terms">
       <div class="term"><dt>Budget</dt><dd>A plan that gives every dollar a job before you spend it.</dd></div>
@@ -77,7 +82,7 @@
     </dl>
   </section>
 
-  <section data-term-group data-accent="invest">
+  <section data-term-group data-accent="invest" data-topic="Invest">
     <h2 class="group-title"><span class="dot"></span>Investing</h2>
     <dl class="terms">
       <div class="term"><dt>Stock (share)</dt><dd>A small piece of ownership in one company. If a company has 1 million shares and you own one, you own one-millionth of that business. You make money when the share price rises or the company pays dividends — but if the company fails, shares can become worthless.</dd></div>
@@ -94,7 +99,7 @@
     </dl>
   </section>
 
-  <section data-term-group data-accent="protect">
+  <section data-term-group data-accent="protect" data-topic="Protect">
     <h2 class="group-title"><span class="dot"></span>Credit, debt &amp; protection</h2>
     <dl class="terms">
       <div class="term"><dt>Credit card</dt><dd>A card that borrows the bank’s money every time you buy something. Pay the full balance by the due date and the borrowing is free; carry a balance and interest — often 20%+ APR — starts piling onto what you owe.</dd></div>
@@ -115,7 +120,12 @@
   </div>
 </main>
 
-<footer class="site-footer">© Teen Money Lab<span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span>For learning, not financial advice</footer>
+<footer class="site-footer"><button id="sources">Sources</button><span class="sep">·</span>© Teen Money Lab<span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span>For learning, not financial advice</footer>
+<dialog id="pop" aria-labelledby="pop-title"><div class="sheet">
+<div class="dialog-head"><div><span class="tag" id="pop-tag"></span><h2 id="pop-title"></h2></div><button id="close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div id="contents"></div><div id="pop-links"></div></div></dialog>
+<div class="toast" role="status" hidden></div>
+<script src="assets/notebook.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>try{if(localStorage.getItem('tml2-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <link rel="canonical" href="https://highschool-finance.com/trump-accounts/">
+    <link rel="icon" href="../favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="../assets/site.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Trump Accounts for families | Teen Money Lab</title>
+    <meta name="description" content="A parent’s guide to Trump Accounts, including teen deadlines, Roth conversions, donor gifts and account setup.">
+    <link rel="stylesheet" href="guide.css">
+    <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="../assets/design.css">
+</head>
+  <body class="family family-guide" data-page="trump-accounts" data-root="../">
+    <header class="site-header">
+  <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="logo" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
+  <nav class="top-links" aria-label="Main">
+    <a href="../index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="../tools.html" data-page="tools">Tools</a>
+    <a href="../glossary.html" data-page="glossary">Glossary</a>
+    <a href="../ask-ai.html" data-page="ask-ai">Ask AI</a>
+    <a href="../lessons.html" data-page="lessons">Lessons</a>
+    <a href="../scenarios.html" data-page="scenarios">Scenarios</a>
+    <a href="../quiz.html" data-page="quiz">Money quiz</a>
+  </nav>
+</header>
+
+    <main>
+      <h1>Trump Accounts</h1>
+      <p class="intro">A retirement account for kids. The child owns the money, and an adult manages it until age 18.</p>
+      <section class="four" aria-label="Trump Account highlights">
+        <button type="button" class="basic" data-open="basics">
+        <span class="tile-name">How it works</span><i class="plus" aria-hidden="true"></i>
+        <span>For eligible kids <strong>under 18.</strong> Up to <strong>$5,000</strong> in 2026.</span>
+        </button>
+        <button type="button" class="teen" data-open="teen">
+        <span class="tile-name">Ages 16–17</span><i class="plus" aria-hidden="true"></i>
+        <span><strong class="reason">Why it can still make sense</strong><span>Get a head start on a Roth IRA.</span></span>
+        </button>
+        <button type="button" class="gifts" data-open="gifts">
+        <span class="tile-name">$1,000 and donor gifts</span><i class="plus" aria-hidden="true"></i>
+        <span>Check who qualifies for <strong>each benefit.</strong></span>
+        </button>
+        <button type="button" class="setup" data-open="setup">
+        <span class="tile-name">Setup</span><i class="plus" aria-hidden="true"></i>
+        <span>Claim an account and check funding options.</span>
+        </button>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-label">
+        <div class="faq-heading">
+          <h2 id="faq-label">Frequently asked questions</h2>
+          <button id="expand" type="button" aria-controls="questions">Expand all</button>
+        </div>
+        <div id="questions">
+          <details class="question">
+            <summary>Who gets the $1,000 federal deposit?</summary>
+            <div class="inner">
+              <p>Eligible <strong>U.S. citizens born January 1, 2025 through December 31, 2028</strong> can receive a one-time $1,000 deposit. The child needs a valid Social Security number.</p>
+              <p>The adult requesting it must expect the child to be their qualifying child for that tax year. <strong>Request the pilot contribution on Form 4547</strong> following the current IRS instructions. Claiming an account and requesting the deposit are separate steps.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>How does the $5,000 limit work?</summary>
+            <div class="inner">
+              <p><strong>Family, friends and employers share one $5,000 limit</strong> per child in 2026. The one-time federal deposit and qualified donor gifts are separate.</p>
+              <p>Under a qualifying employer program, up to <strong>$2,500 per employee</strong> can generally be excluded from federal income in 2026. Employer deposits still count toward the child’s $5,000.</p>
+              <div class="calculator">
+                <h3>How much can you still add?</h3>
+                <label class="field">Family and friends ($)<input type="number" data-family value="2000" step="0.01" inputmode="decimal" min="0" max="999999" required></label>
+                <label class="field">Employers ($)<input type="number" data-employer value="500" step="0.01" inputmode="decimal" min="0" max="999999" required></label>
+                <output class="estimate" aria-live="polite"></output>
+                <p data-error role="status"></p>
+                <small>Replace these examples with ordinary deposits already made in 2026. Exclude the federal deposit and qualified donor gifts.</small>
+              </div>
+            </div>
+          </details>
+          <details class="question">
+            <summary>Where does the money go?</summary>
+            <div class="inner">
+              <p>The provider invests ordinary deposits in a low-cost fund that tracks the <strong>S&amp;P 500</strong>. Families can’t pick individual stocks with these deposits. Donated shares are a separate exception.</p>
+              <p>Investment earnings are generally <strong>tax-deferred</strong> while inside the account. The balance can go down.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>Can a child receive free shares?</summary>
+            <div class="inner">
+              <p>Some donors may give stock or cash. Each program sets its own eligibility rules. Check the provider’s donor updates and your account history. No gift is guaranteed.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>Who can open or claim an account?</summary>
+            <div class="inner">
+              <p>The child needs a <strong>valid Social Security number</strong> and must be <strong>under 18 at the end of the year</strong> the account is established. A parent or legal guardian can generally claim the account.</p>
+              <p>Check the official app first. Treasury may already have opened the account. An authorized adult must claim it to manage it.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>How can I add money?</summary>
+            <div class="inner">
+              <p>Once the account accepts contributions, check the provider’s current payment options. You may be able to link a bank account or eligible debit card. Review the amount and frequency before confirming.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>What happens when my child turns 18?</summary>
+            <div class="inner">
+              <p>The special contribution period ends on <strong>December 31 of the year the child turns 17</strong>. The provider then pauses deposits, withdrawals and transfers until the birthday.</p>
+              <p>After the 18th birthday, <strong>the provider automatically moves the money to a standard traditional IRA</strong> as soon as practical. That transfer is tax-free. The young adult takes control and may need to accept new account terms.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>When can the money come out?</summary>
+            <div class="inner">
+              <p>Ordinary withdrawals are generally blocked before 18. Narrow exceptions include an eligible transfer of the full balance to the child’s ABLE account in the year they turn 17.</p>
+              <p>Once the provider transfers the balance, the young adult can request withdrawals. Taxable amounts generally count as income. An <strong>additional 10% tax</strong> may apply before 59½ unless an exception applies.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>Is the Roth conversion automatic?</summary>
+            <div class="inner">
+              <p><strong>No. The young adult chooses</strong> whether to keep the traditional IRA or convert some or all of it to a Roth IRA. A conversion of existing IRA money <strong>doesn’t require earned income</strong>.</p>
+              <p>The conversion can create taxable income. Earnings, the federal deposit, qualified donor gifts and tax-excluded employer deposits generally count as income when converted. After-tax family contributions generally aren’t taxed twice.</p>
+              <p>Keep records of after-tax deposits. Other traditional, SEP or SIMPLE IRA balances can affect the taxable portion after the transfer.</p>
+            </div>
+          </details>
+          <details class="question">
+            <summary>When is Roth growth tax-free?</summary>
+            <div class="inner">
+              <p><strong>Qualified Roth withdrawals are federally tax-free.</strong> For earnings, this generally requires five tax years from the first Roth IRA contribution or conversion and reaching age 59½ or meeting another qualifying condition.</p>
+              <p>Each conversion has its own five-tax-year clock for the early withdrawal tax on its taxable portion. That clock begins January 1 of the conversion year. Satisfying it alone doesn’t make all the earnings tax-free.</p>
+              <details class="detail">
+                <summary>See the $5,700 example</summary>
+                <div class="inner">
+                  <p>Imagine a teen converts the entire account in 2027 and has no other IRAs, contributions or withdrawals.</p>
+                  <div class="case">
+                    <div class="row"><span>After-tax family deposits</span><strong>$5,000</strong>
+                    </div>
+                    <div class="row"><span>Qualified general contribution at conversion</span><strong>$500</strong>
+                    </div>
+                    <div class="row"><span>Growth before conversion</span><strong>$200</strong>
+                    </div>
+                    <div class="row total"><span>Converted to Roth</span><strong>$5,700</strong>
+                    </div>
+                    <div class="row tax"><span>Added to taxable income</span><strong>$700</strong>
+                    </div>
+                  </div>
+                  <p>The teen reports <strong>$700 of income</strong>. The tax bill depends on their full tax return.</p>
+                  <p>If the Roth grows to <strong>$10,000</strong>, the original $5,700 conversion could generally come out without federal income tax or penalty starting <strong>January 1, 2032</strong>.</p>
+                  <p>The other <strong>$4,300 is Roth growth</strong>. Taking it out at age 23 generally triggers income tax and an additional 10% tax unless an exception applies. These amounts are hypothetical.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <details class="detail">
+        <summary>Sources and program rules</summary>
+        <div class="inner">
+          <a href="https://www.irs.gov/trumpaccounts" target="_blank" rel="noopener noreferrer">IRS · Account eligibility and the $1,000 deposit</a>
+          <a href="https://www.irs.gov/instructions/i4547" target="_blank" rel="noopener noreferrer">IRS · Form 4547 instructions</a>
+          <a href="https://www.irs.gov/pub/irs-drop/n-25-68.pdf" target="_blank" rel="noopener noreferrer">IRS · Contributions and tax treatment</a>
+          <a href="https://trumpaccount.com/us/en/support/articles/claim-an-account/" target="_blank" rel="noopener noreferrer">Provider · Claiming a child’s account</a>
+          <a href="https://trumpaccount.com/us/en/support/articles/make-a-contribution/" target="_blank" rel="noopener noreferrer">Provider · Bank, debit card and recurring contributions</a>
+          <a href="https://trumpaccount.com/us/en/support/articles/donor-gifts/" target="_blank" rel="noopener noreferrer">Provider · Donor gift eligibility</a>
+          <a href="https://trumpaccount.com/us/en/support/articles/overview/" target="_blank" rel="noopener noreferrer">Provider · Investments and withdrawals</a>
+          <a href="https://cdn.robinhood.com/assets/robinhood/legal/trump_account_customer_agreement.pdf#page=36" target="_blank" rel="noopener noreferrer">Account agreement · Automatic transfer, page 36</a>
+          <a href="https://www.irs.gov/publications/p590a" target="_blank" rel="noopener noreferrer">IRS · Roth conversions</a>
+          <a href="https://irahelp.com/can-i-do-a-roth-conversion-with-no-earned-income-todays-slott-report-mailbag/" target="_blank" rel="noopener noreferrer">Ed Slott and Company · Converting without earned income</a>
+          <a href="https://www.irs.gov/publications/p590b" target="_blank" rel="noopener noreferrer">IRS · Roth withdrawals and five-year rules</a>
+        </div>
+      </details>
+      <div class="fine"><span>U.S. federal guide · Dec 24, 2026</span>
+        <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener noreferrer">Official program</a>
+      </div>
+    </footer>
+
+    <dialog id="sheet-basics" aria-labelledby="title-basics">
+      <div class="sheet-top">
+        <h2 id="title-basics">How it works</h2>
+        <button type="button" class="close" aria-label="Close details" autofocus>×</button>
+      </div>
+      <div class="content">
+        <div class="focus">
+          <h3>No paycheck required</h3>
+          <p>A Trump Account is a type of traditional IRA. A family can contribute even if the child has <strong>no earned income</strong>.</p>
+        </div>
+        <p>The child needs a <strong>valid Social Security number</strong> and must be <strong>under 18 at the end of the year</strong> the account is established. A parent or legal guardian can generally claim the account.</p>
+        <p>You can contribute under these special rules through <strong>December 31 of the year the child turns 17</strong>. Ordinary withdrawals are generally restricted during childhood.</p>
+        <details class="detail">
+          <summary>How does the $5,000 limit work?</summary>
+          <div class="inner">
+            <p><strong>Family, friends and employers share one $5,000 limit</strong> per child in 2026. The one-time federal deposit and qualified donor gifts are separate.</p>
+            <p>Under a qualifying employer program, up to <strong>$2,500 per employee</strong> can generally be excluded from federal income in 2026. Employer deposits still count toward the child’s $5,000.</p>
+            <div class="calculator">
+              <h3>How much can you still add?</h3>
+              <label class="field">Family and friends ($)<input type="number" data-family value="2000" step="0.01" inputmode="decimal" min="0" max="999999" required></label>
+              <label class="field">Employers ($)<input type="number" data-employer value="500" step="0.01" inputmode="decimal" min="0" max="999999" required></label>
+              <output class="estimate" aria-live="polite"></output>
+              <p data-error role="status"></p>
+              <small>Replace these examples with ordinary deposits already made in 2026. Exclude the federal deposit and qualified donor gifts.</small>
+            </div>
+          </div>
+        </details>
+        <details class="detail">
+          <summary>How is the money invested?</summary>
+          <div class="inner">
+            <p>The provider invests ordinary deposits in a low-cost fund that tracks the <strong>S&amp;P 500</strong>. Families can’t pick individual stocks with these deposits. Donated shares are a separate exception.</p>
+            <p>Investment earnings are generally <strong>tax-deferred</strong> while inside the account. The balance can go down.</p>
+          </div>
+        </details>
+      </div>
+    </dialog>
+
+    <dialog id="sheet-teen" aria-labelledby="title-teen">
+      <div class="sheet-top">
+        <h2 id="title-teen">Ages 16–17</h2>
+        <button type="button" class="close" aria-label="Close details" autofocus>×</button>
+      </div>
+      <div class="content">
+        <div class="focus">
+          <h3>Why it can still make sense</h3>
+          <p>Even with <strong>$0 in earned income</strong>, a teen can receive contributions now and choose a <strong>Roth IRA conversion</strong> after turning 18.</p>
+        </div>
+        <div class="sequence">
+          <section>
+            <h3>At 16 or 17</h3>
+            <p>Family members can put money into the teen’s account through <strong>December 31 of the year they turn 17</strong>.</p>
+          </section>
+          <section>
+            <h3>At 18 · Automatic transfer</h3>
+            <p>After the 18th birthday, <strong>the provider automatically moves the money to a standard traditional IRA</strong> as soon as practical. That transfer is tax-free.</p>
+          </section>
+          <section>
+            <h3>Next · Optional Roth conversion</h3>
+            <p>The young adult can convert some or all of the balance <strong>without earning a paycheck</strong>. The conversion itself may be taxable.</p>
+          </section>
+        </div>
+        <p class="takeaway"><strong>Roth growth can be tax-free.</strong> You pay no federal tax on qualified withdrawals, including what your investments earn.</p>
+        <details class="detail">
+          <summary>Check the deadline by birth year</summary>
+          <div class="inner">
+            <div class="deadline">
+              <fieldset>
+                <legend>Choose the teen’s birth year</legend>
+                <div class="choose">
+                  <button type="button" aria-pressed="true" data-born="2009">2009</button>
+                  <button type="button" aria-pressed="false" data-born="2010">2010</button>
+                </div>
+              </fieldset>
+              <div aria-live="polite">
+                <p>Last day for special contributions</p>
+                <strong class="date" id="last">Dec 31, 2026</strong>
+                <p id="birthday">The teen turns 18 in 2027.</p>
+              </div>
+              <small>Allow time for deposits to process. The provider pauses deposits and transfers from January 1 of the year the teen turns 18 until the birthday.</small>
+            </div>
+          </div>
+        </details>
+        <details class="detail">
+          <summary>See how $5,700 could grow to $10,000</summary>
+          <div class="inner">
+            <p>Imagine a teen converts the entire account in 2027 and has no other IRAs, contributions or withdrawals.</p>
+            <div class="case">
+              <div class="row"><span>After-tax family deposits</span><strong>$5,000</strong>
+              </div>
+              <div class="row"><span>Qualified general contribution at conversion</span><strong>$500</strong>
+              </div>
+              <div class="row"><span>Growth before conversion</span><strong>$200</strong>
+              </div>
+              <div class="row total"><span>Converted to Roth</span><strong>$5,700</strong>
+              </div>
+              <div class="row tax"><span>Added to taxable income</span><strong>$700</strong>
+              </div>
+            </div>
+            <p>The teen reports <strong>$700 of income</strong>. The tax bill depends on their full tax return.</p>
+            <p>If the Roth grows to <strong>$10,000</strong>, the original $5,700 conversion could generally come out without federal income tax or penalty starting <strong>January 1, 2032</strong>.</p>
+            <p>The other <strong>$4,300 is Roth growth</strong>. Taking it out at age 23 generally triggers income tax and an additional 10% tax unless an exception applies. These amounts are hypothetical.</p>
+          </div>
+        </details>
+        <details class="detail">
+          <summary>When is Roth growth tax-free?</summary>
+          <div class="inner">
+            <p><strong>Qualified Roth withdrawals are federally tax-free.</strong> For earnings, this generally requires five tax years from the first Roth IRA contribution or conversion and reaching age 59½ or meeting another qualifying condition.</p>
+            <p>Each conversion has its own five-tax-year clock for the early withdrawal tax on its taxable portion. That clock begins January 1 of the conversion year. Satisfying it alone doesn’t make all the earnings tax-free.</p>
+          </div>
+        </details>
+      </div>
+    </dialog>
+
+    <dialog id="sheet-gifts" aria-labelledby="title-gifts">
+      <div class="sheet-top">
+        <h2 id="title-gifts">$1,000 and donor gifts</h2>
+        <button type="button" class="close" aria-label="Close details" autofocus>×</button>
+      </div>
+      <div class="content">
+        <div class="focus">
+          <h3>Two separate benefits</h3>
+          <p>A child can qualify for a stock gift even if they don’t qualify for the federal deposit.</p>
+        </div>
+        <h3>The one-time $1,000 deposit</h3>
+        <p>Eligible <strong>U.S. citizens born January 1, 2025 through December 31, 2028</strong> can receive a one-time $1,000 deposit. The child needs a valid Social Security number.</p>
+        <p>The adult requesting it must expect the child to be their qualifying child for that tax year. <strong>Request the pilot contribution on Form 4547</strong> following the current IRS instructions. Claiming an account and requesting the deposit are separate steps.</p>
+        <h3>Free stock from donors</h3>
+        <p>Some donors may give stock or cash. Each program sets its own eligibility rules. Check the provider’s donor updates and your account history. No gift is guaranteed.</p>
+        <a href="https://trumpaccount.com/us/en/support/articles/donor-gifts/" target="_blank" rel="noopener noreferrer">Check the latest donor updates</a>
+      </div>
+    </dialog>
+
+    <dialog id="sheet-setup" aria-labelledby="title-setup">
+      <div class="sheet-top">
+        <h2 id="title-setup">Set up the account</h2>
+        <button type="button" class="close" aria-label="Close details" autofocus>×</button>
+      </div>
+      <div class="content">
+        <div class="sequence steps">
+          <section>
+            <h3>Download the official app</h3>
+            <p>Use <strong>Trump Accounts</strong> to check whether Treasury has already opened an account.</p>
+            <div class="stores"><a href="https://trumpaccounts.gov/" target="_blank" rel="noopener noreferrer">Official program</a></div>
+          </section>
+          <section>
+            <h3>Enter your details</h3>
+            <p>Provide your name, contact information, birth date and Social Security number when requested. <strong>Verify your identity</strong> and relationship to the child.</p>
+          </section>
+          <section>
+            <h3>Add your child</h3>
+            <p>Confirm their <strong>legal name, date of birth and Social Security number</strong>. Follow the prompts to claim or open the account. Request the <strong>$1,000 pilot deposit</strong> if eligible.</p>
+          </section>
+          <section>
+            <h3>Fund the account</h3>
+            <p>Once the account accepts contributions, check the provider’s current payment options. You may be able to link a bank account or eligible debit card. Review the amount and frequency before confirming.</p>
+          </section>
+        </div>
+        <p class="safety">Enter personal information only in the official app or portal. This guide doesn’t collect it.</p>
+        <a href="https://trumpaccount.com/us/en/support/articles/claim-an-account/" target="_blank" rel="noopener noreferrer">See the provider’s setup instructions</a>
+      </div>
+    </dialog>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
