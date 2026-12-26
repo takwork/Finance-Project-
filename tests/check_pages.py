@@ -144,8 +144,7 @@ for file, page in pages.items():
             assert item['position'] == pos and item['item'] in urls.values(), file
 assert len(titles) == len(descriptions) == len(pages)
 assert all((ROOT/n) in pages for n in required)
-assert set(required[1:3] + required[4:7]) <= destinations
-assert required[3] not in destinations
+assert set(required[1:]) <= destinations
 assert 'href="mortgage-calculator/"' in (ROOT / 'tools.html').read_text()
 assert not any(d.startswith('archive/') for d in destinations)
 for css in public_files('*.css'):
