@@ -162,3 +162,17 @@ html:has(dialog[open]) {overflow:hidden}
   line-height:1.55;
 }
 .family .guide-disclaimer p { margin:.4rem 0 0; font:inherit; color:inherit; }
+
+footer .analytics-notice {
+  display:block;
+  flex-basis:100%;
+  margin-top:.35rem;
+  font-size:.8125rem;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+footer .analytics-notice a {
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:.15em;
+}

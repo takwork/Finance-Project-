@@ -135,7 +135,7 @@ function modal(eyebrow,title,body='',related=''){
 }
 const anchors=['t-skill','t-paycheck','t-cashback','plan','t-emergency','t-compound','t-r72','t-credit','t-debt',null,'t-hustles','sorter','t-ladder','t-scenario','t-deductible','t-scams'];
 function toolHref(i){
- if(i===9)return 'mortgage-calculator/index.html';
+ if(i===9)return 'mortgage-calculator/';
  return lessons[tools[i][3]].url+'#'+anchors[i];
 }
 const smallScreen=window.matchMedia('(max-width:760px)');
