@@ -6,6 +6,7 @@ from urllib.parse import urlsplit, unquote
 from datetime import date
 from xml.etree import ElementTree
 import json
+import os
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,8 @@ class Check(HTMLParser):
         self.metadata = {}
         self.ga_loaders = []
         self.ga_configs = []
+        self.in_footer = False
+        self.disclosures = 0
         self.in_script = False
         self.dialogs = self.tiles = self.questions = 0
         html = file.read_text(encoding='utf8')
@@ -49,6 +52,7 @@ class Check(HTMLParser):
         self.close()
         assert self.ga_loaders == [f'{GA_LOADER}?id={GA_ID}'], (file, 'GA4 loader', self.ga_loaders)
         assert self.ga_configs == [GA_ID], (file, 'GA4 config', self.ga_configs)
+        assert self.disclosures == 1, (file, 'Missing or duplicate footer analytics link')
         assert not any(x in html for x in ['Preview phone', 'Option B, tiles','Test phone widths'])
 
     def handle_data(self, data):
@@ -56,11 +60,20 @@ class Check(HTMLParser):
             self.ga_configs.extend(re.findall(r"""gtag\(\s*['"]config['"]\s*,\s*['"]([^'"]+)['"]""", data))
 
     def handle_endtag(self, tag):
+        if tag == 'footer':
+            self.in_footer = False
         if tag == 'script':
             self.in_script = False
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'footer':
+            self.in_footer = True
+        if self.in_footer and tag == 'a':
+            link = urlsplit(data.get('href', ''))
+            if not link.netloc and link.fragment == 'analytics':
+                if (self.file.parent / link.path).resolve() == ROOT / 'about.html':
+                    self.disclosures += 1
         if tag == 'script':
             self.in_script = True
             if data.get('src', '').startswith(GA_LOADER):
@@ -92,8 +105,14 @@ class Check(HTMLParser):
 
 
 def public_files(pattern):
-    for directory in ['.', 'assets', 'learn', 'mortgage-calculator', 'trump-accounts', 'custodial-accounts']:
-        yield from (ROOT / directory).glob(pattern)
+    # Discover new routes without descending into private or development files.
+    excluded = {'artifacts', 'scripts', 'tests', 'skills', 'node_modules', '__pycache__'}
+    for directory, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in excluded]
+        for name in files:
+            path = Path(directory) / name
+            if not name.startswith('.') and path.match(pattern):
+                yield path
 
 pages = {p: Check(p) for p in public_files('*.html')}
 base = 'https://highschool-finance.com/'
@@ -134,7 +153,7 @@ for css in public_files('*.css'):
         check_url(css, path)
 for path, anchor in refs:
     assert anchor in pages[path].ids or anchor == 'drawer', (path, anchor)
-for font in public_files('*/*.ttf'):
+for font in public_files('*.ttf'):
     assert (font.parent / 'OFL.txt').is_file()
 for name in required[1:3]:
     page = pages[ROOT / name]

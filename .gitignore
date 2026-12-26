@@ -24,3 +24,11 @@ skills/
 /phone.html
 
 /artifacts/
+
+# Share only the project page skill with Codex and Claude Code.
+!/.agents/skills/
+!/.claude/skills/
+/.agents/skills/*
+/.claude/skills/*
+!/.agents/skills/teen-money-lab-pages/
+!/.claude/skills/teen-money-lab-pages/
