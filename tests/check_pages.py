@@ -9,6 +9,8 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+GA_ID = 'G-XWRTSPM39R'
+GA_LOADER = 'https://www.googletagmanager.com/gtag/js'
 required = ['index.html','trump-accounts/index.html','custodial-accounts/index.html',
             'mortgage-calculator/index.html','learn/save-budget.html',
             'learn/invest-compound.html','glossary.html']
@@ -38,14 +40,31 @@ class Check(HTMLParser):
         self.file = file
         self.ids = set()
         self.metadata = {}
+        self.ga_loaders = []
+        self.ga_configs = []
+        self.in_script = False
         self.dialogs = self.tiles = self.questions = 0
         html = file.read_text(encoding='utf8')
         self.feed(html)
         self.close()
+        assert self.ga_loaders == [f'{GA_LOADER}?id={GA_ID}'], (file, 'GA4 loader', self.ga_loaders)
+        assert self.ga_configs == [GA_ID], (file, 'GA4 config', self.ga_configs)
         assert not any(x in html for x in ['Preview phone', 'Option B, tiles','Test phone widths'])
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.ga_configs.extend(re.findall(r"""gtag\(\s*['"]config['"]\s*,\s*['"]([^'"]+)['"]""", data))
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_script = False
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'script':
+            self.in_script = True
+            if data.get('src', '').startswith(GA_LOADER):
+                self.ga_loaders.append(data['src'])
         if tag == 'meta' and 'content' in data:
             key = data.get('property') or data.get('name')
             if key:
