@@ -405,23 +405,35 @@
       input.value=terms[i];
       input.nextElementSibling.textContent=car ? terms[i]*12+' mo' : termLabel(terms[i]);
     });
-    tabs.forEach(tab=>{
-      const selected=tab.id===(car?'car-tab':'home-tab');
-      tab.setAttribute('aria-selected',String(selected));
-      tab.tabIndex=selected ? 0 : -1;
-      if(selected) $('loan-panel').setAttribute('aria-labelledby',tab.id);
-    });
     refresh();
   }
-  tabs.forEach(tab=>{
-    tab.onclick=()=>selectLoan(tab.id==='car-tab');
-    tab.onkeydown=event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+
+  function activateTab(tab) {
+    const refinance = tab.id === 'refinance-tab';
+    $('loan-panel').hidden = refinance;
+    $('refinance-panel').hidden = !refinance;
+    tabs.forEach(item => {
+      item.setAttribute('aria-selected', String(item === tab));
+      item.tabIndex = item === tab ? 0 : -1;
+    });
+    if (!refinance) {
+      $('loan-panel').setAttribute('aria-labelledby', tab.id);
+      selectLoan(tab.id === 'car-tab');
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.onclick = () => activateTab(tab);
+    tab.onkeydown = event => {
+      const next = {Home:0, End:tabs.length-1, ArrowRight:index+1, ArrowLeft:index-1}[event.key];
+      if (next === undefined) return;
       event.preventDefault();
-      const next=event.key==='Home' ? false : event.key==='End' ? true : !car;
-      selectLoan(next);
-      $(car?'car-tab':'home-tab').focus();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      activateTab(target);
+      target.focus();
     };
   });
   refresh();
+  // Direct links can open the comparison. Ordinary visits start on Home.
+  if (location.hash === '#refinance') activateTab($('refinance-tab'));
 })();
