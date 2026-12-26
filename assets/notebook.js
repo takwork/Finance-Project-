@@ -203,7 +203,7 @@ function renderTools(){
 <button class="slip-tax" id="tax" aria-haspopup="dialog"><span>Tax withholding <i>?</i></span><strong>−$30</strong></button>
 <div class="slip-pay"><span>Take-home pay</span><strong id="take">$140</strong></div>
 </div>
-<div class="slip-bottom"><div class="slip-barcode"></div><span>Teen Money Lab</span></div>
+<div class="slip-bottom"><div class="slip-barcode"></div><span>High School Finance</span></div>
 </div>
 <div class="slip-tape"></div><svg class="slip-rays" viewBox="0 0 48 52" aria-hidden="true"><path d="m5 26 7-21M17 33 39 15M23 46l20-4"/></svg>
 </div></div>
@@ -452,7 +452,7 @@ function scenario(i){
 }
 $('#close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 $('#sources').onclick=()=>modal('Further reading','Sources and examples','<p>These examples use fictional numbers for learning. Rates and deductions are illustrations. No information you type is sent to an AI service by this site.</p><ul class="sources">'+[
- ['lessons.html','Teen Money Lab lessons'],
+ ['lessons.html','High School Finance lessons'],
  ['https://www.irs.gov/individuals/employees/tax-withholding','IRS · Tax withholding'],
  ['https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest','Investor.gov · Compound interest'],
  ['https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks','Investor.gov · Stocks'],

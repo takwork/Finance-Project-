@@ -1,9 +1,9 @@
 ---
 name: teen-money-lab-pages
-description: Add, rename or review public Teen Money Lab pages, including new guides, lessons and calculators. Use when changing routes, GA4 coverage, Analytics disclosures or sitemap entries.
+description: Add, rename or review public High School Finance pages, including new guides, lessons and calculators. Use when changing routes, GA4 coverage, Analytics disclosures or sitemap entries.
 ---
 
-# Teen Money Lab pages
+# High School Finance pages
 
 Work from the repository root. Leave the reference directory `artifacts/` untouched.
 
