@@ -1,7 +1,11 @@
 """Validate the expanded site with Python 3.9+ from any folder."""
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from datetime import date
+from xml.etree import ElementTree
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +37,7 @@ class Check(HTMLParser):
         super().__init__()
         self.file = file
         self.ids = set()
+        self.metadata = {}
         self.dialogs = self.tiles = self.questions = 0
         html = file.read_text(encoding='utf8')
         self.feed(html)
@@ -41,6 +46,14 @@ class Check(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'meta' and 'content' in data:
+            key = data.get('property') or data.get('name')
+            if key:
+                assert key not in self.metadata, (self.file, key)
+                self.metadata[key] = data['content']
+        if tag == 'link' and data.get('rel') == 'canonical':
+            assert 'canonical' not in self.metadata, self.file
+            self.metadata['canonical'] = data['href']
         if 'id' in data:
             assert data['id'] not in self.ids, (self.file, data['id'])
             self.ids.add(data['id'])
@@ -64,10 +77,38 @@ def public_files(pattern):
         yield from (ROOT / directory).glob(pattern)
 
 pages = {p: Check(p) for p in public_files('*.html')}
+base = 'https://highschool-finance.com/'
+urls = {p: base + p.relative_to(ROOT).as_posix().removesuffix('index.html') for p in pages}
+sitemap = ElementTree.parse(ROOT / 'sitemap.xml')
+entries = sitemap.findall('{*}url')
+assert sorted(entry.findtext('{*}loc') for entry in entries) == sorted(urls.values())
+for entry in entries:
+    assert date.fromisoformat(entry.findtext('{*}lastmod')) <= date.today()
+
+titles = set()
+descriptions = set()
+for file, page in pages.items():
+    meta = page.metadata
+    html = file.read_text(encoding='utf8')
+    assert meta['canonical'] == meta['og:url'] == urls[file], file
+    assert meta['description'] == meta['og:description'] and meta['description'], file
+    assert meta['og:image'] == base + 'og-image.png' and (ROOT / 'og-image.png').is_file()
+    assert meta['twitter:card'] == 'summary_large_image', file
+    assert unescape(re.search(r'<title>(.*?)</title>', html)[1]) == meta['og:title'], file
+    titles.add(meta['og:title'])
+    descriptions.add(meta['description'])
+    schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+    assert schema['url'] == urls[file], file
+    if urls[file] != base:
+        trail = schema['breadcrumb']['itemListElement']
+        assert trail[0]['item'] == base and trail[-1]['item'] == urls[file], file
+        for pos, item in enumerate(trail, 1):
+            assert item['position'] == pos and item['item'] in urls.values(), file
+assert len(titles) == len(descriptions) == len(pages)
 assert all((ROOT/n) in pages for n in required)
 assert set(required[1:3] + required[4:7]) <= destinations
 assert required[3] not in destinations
-assert f'href="{required[3]}"' in (ROOT / 'tools.html').read_text()
+assert 'href="mortgage-calculator/"' in (ROOT / 'tools.html').read_text()
 assert not any(d.startswith('archive/') for d in destinations)
 for css in public_files('*.css'):
     for path in re.findall(r"""url\(['"]?([^'")]+)""", css.read_text(encoding='utf8')):

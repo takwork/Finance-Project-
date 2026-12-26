@@ -21,7 +21,7 @@
     ['about', 'ti-info-circle', 'About']
   ];
 
-  const href = page => ROOT + page + '.html';
+  const href = page => page === 'index' ? (ROOT || './') : ROOT + page + '.html';
   const lessonHref = id => ROOT + 'learn/' + id + '.html';
   const amp = s => s.replace(/&/g, '&amp;');
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -132,7 +132,7 @@
         ${groups}
         <div class="nav-divider" role="separator"></div>
         ${extras}
-        <a class="nav-link" href="${ROOT}index.html#parents">For parents</a>
+        <a class="nav-link" href="${href('index')}#parents">For parents</a>
         <a class="nav-link" href="${ROOT}mortgage-calculator/">Mortgage calculator</a>
       </nav>`;
     document.body.appendChild(dlg);

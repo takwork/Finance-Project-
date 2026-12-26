@@ -7,8 +7,36 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="../assets/site.css">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mortgage and car loan calculator | Teen Money Lab</title>
-<meta name="description" content="Estimate monthly costs, compare mortgages or car loans and explore extra payments with an exportable amortization schedule."><link rel="stylesheet" href="shared.css">
+<title>Mortgage and Car Loan Calculator | Teen Money Lab</title>
+<meta name="description" content="Estimate monthly payments, compare home or car loans, see how extra payments affect interest and download an amortization schedule.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teen Money Lab">
+<meta property="og:title" content="Mortgage and Car Loan Calculator | Teen Money Lab">
+<meta property="og:description" content="Estimate monthly payments, compare home or car loans, see how extra payments affect interest and download an amortization schedule.">
+<meta property="og:url" content="https://highschool-finance.com/mortgage-calculator/">
+<meta property="og:image" content="https://highschool-finance.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Mortgage and Car Loan Calculator",
+  "url": "https://highschool-finance.com/mortgage-calculator/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highschool-finance.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://highschool-finance.com/tools.html"},
+      {"@type": "ListItem", "position": 3, "name": "Mortgage and Car Loan Calculator", "item": "https://highschool-finance.com/mortgage-calculator/"}
+    ]
+  }
+}
+</script>
+<link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="mortgage.css">
 <script src="loan.js" defer></script><script src="mortgage.js" defer></script>
 <link rel="stylesheet" href="../assets/design.css">
@@ -16,9 +44,9 @@
 <body class="family mortgage-page" data-page="mortgage-calculator" data-root="../">
 <header class="site-header">
   <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
-  <a class="logo" href="../index.html"><img src="../assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
+  <a class="logo" href="../"><img src="../assets/mark.svg" width="35" height="35" alt=""><span>Teen Money <em>Lab</em></span></a>
   <nav class="top-links" aria-label="Main">
-    <a href="../index.html" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
+    <a href="../" data-page="index" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 12 2.5 21 10v11H15v-7H9v7H3Z"/></svg></a>
     <a href="../tools.html" data-page="tools">Tools</a>
     <a href="../glossary.html" data-page="glossary">Glossary</a>
     <a href="../ask-ai.html" data-page="ask-ai">Ask AI</a>
@@ -27,7 +55,7 @@
     <a href="../quiz.html" data-page="quiz">Money quiz</a>
   </nav>
 </header>
-<main class="wrap calc">
+<main class="wrap calc" aria-labelledby="loan-title">
   <noscript>Enable JavaScript to calculate loan payments and compare options.</noscript>
   <div class="loan-tabs" role="tablist" aria-label="Loan type">
     <button type="button" role="tab" id="home-tab" aria-selected="true" aria-controls="loan-panel">Home</button>
