@@ -16,12 +16,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="../assets/site.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mortgage and Car Loan Calculator | High School Finance</title>
-<meta name="description" content="Estimate monthly payments, compare home or car loans, see how extra payments affect interest and download an amortization schedule.">
+<title>Mortgage, Refinance and Car Loan Calculators | High School Finance</title>
+<meta name="description" content="Estimate mortgage and car payments or compare a refinance offer with your current loan. See net savings, closing costs, break-even time and payoff dates.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="High School Finance">
-<meta property="og:title" content="Mortgage and Car Loan Calculator | High School Finance">
-<meta property="og:description" content="Estimate monthly payments, compare home or car loans, see how extra payments affect interest and download an amortization schedule.">
+<meta property="og:title" content="Mortgage, Refinance and Car Loan Calculators | High School Finance">
+<meta property="og:description" content="Estimate mortgage and car payments or compare a refinance offer with your current loan. See net savings, closing costs, break-even time and payoff dates.">
 <meta property="og:url" content="https://highschool-finance.com/mortgage-calculator/">
 <meta property="og:image" content="https://highschool-finance.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 {
   "@context": "https://schema.org",
   "@type": ["WebPage", "LearningResource"],
-  "name": "Mortgage and Car Loan Calculator",
+  "name": "Mortgage, Refinance and Car Loan Calculators",
   "url": "https://highschool-finance.com/mortgage-calculator/",
   "educationalLevel": "High school",
   "typicalAgeRange": "14-18",
@@ -45,13 +45,15 @@
     "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highschool-finance.com/"},
       {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://highschool-finance.com/tools.html"},
-      {"@type": "ListItem", "position": 3, "name": "Mortgage and Car Loan Calculator", "item": "https://highschool-finance.com/mortgage-calculator/"}
+      {"@type": "ListItem", "position": 3, "name": "Mortgage, Refinance and Car Loan Calculators", "item": "https://highschool-finance.com/mortgage-calculator/"}
     ]
   }
 }
 </script>
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="mortgage.css">
+<script src="refinance-model.js" defer></script>
+<script src="refinance.js" defer></script>
 <script src="loan.js" defer></script><script src="mortgage.js" defer></script>
 <link rel="stylesheet" href="../assets/design.css">
 </head>
@@ -69,11 +71,16 @@
     <a href="../quiz.html" data-page="quiz">Money quiz</a>
   </nav>
 </header>
-<main class="wrap calc" aria-labelledby="loan-title">
+<main class="wrap calc" aria-label="Loan calculators">
   <noscript>Enable JavaScript to calculate loan payments and compare options.</noscript>
   <div class="loan-tabs" role="tablist" aria-label="Loan type">
-    <button type="button" role="tab" id="home-tab" aria-selected="true" aria-controls="loan-panel">Home</button>
-    <button type="button" role="tab" id="car-tab" aria-selected="false" aria-controls="loan-panel" tabindex="-1">Car</button>
+    <div class="tab-group" role="presentation">
+      <button type="button" role="tab" id="home-tab" aria-selected="true" aria-controls="loan-panel">Home</button>
+      <button type="button" role="tab" id="car-tab" aria-selected="false" aria-controls="loan-panel" tabindex="-1">Car</button>
+    </div>
+    <div class="tab-group" role="presentation">
+      <button type="button" role="tab" id="refinance-tab" aria-selected="false" aria-controls="refinance-panel" tabindex="-1">Should I refinance?</button>
+    </div>
   </div>
   <div id="loan-panel" role="tabpanel" aria-labelledby="home-tab">
   <div class="heading">
@@ -231,6 +238,155 @@
     <p>We subtract your down payment from the car price and spread the loan over the selected number of months at a fixed annual interest rate. At 0%, each payment covers an equal share of the loan.</p>
     <p>The first monthly estimate includes the loan payment, car insurance and any extra principal. Extra payments reduce the balance without a penalty in this example. Fuel, repairs, registration, taxes and fees are excluded.</p>
   </details>
+  </div>
+  <div id="refinance-panel" role="tabpanel" aria-labelledby="refinance-tab" hidden>
+    <template id="refinance-template" shadowrootmode="open">
+      <link rel="stylesheet" href="refinance.css">
+      <div class="container">
+       <div class="mast">
+        <div><h1>Should I refinance?</h1><p id="loanRecap"></p></div>
+        <button id="detailsBtn" class="primary" aria-haspopup="dialog"><span data-icon="tune"></span>Edit loan</button>
+       </div>
+       <section id="results" tabindex="-1">
+        <div class="empty panel" id="empty" hidden><h2>Check your loan details</h2><p></p><button id="fix" class="primary">Edit numbers</button></div>
+        <div id="out">
+         <div class="sheet">
+          <section class="highlight">
+           <div class="intro">
+            <div class="over"><span id="netLabel">Net savings over</span><label class="timeLabel"><select id="when" aria-label="Time before sale or next refinance"></select></label></div>
+            <div id="net" aria-live="polite" aria-atomic="true"></div>
+            <p id="payback"></p>
+           </div><svg class="home-art" aria-hidden="true" viewBox="0 0 304 152" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="228" cy="44" r="23" fill="#ffdb89"/>
+        <path d="M25 52h36m167-5h42m-16 6h25M109 23h25" stroke="#bacff8" stroke-width="2"/>
+        <path d="M57 28q5 0 7 4 2-4 7-4m3-10q4 0 6 3 1-3 5-3" stroke="#5b85d7" stroke-width="1.8"/>
+        <ellipse cx="150" cy="132" rx="128" ry="7" fill="#d4e4fb"/>
+        <g stroke="#3861ac" stroke-width="1.8">
+          <path d="M42 118C16 117 36 69 46 69s26 48 0 49" fill="#a0dfcc"/>
+          <path d="M44 133V91m0 16-7-7"/>
+          <path d="M251 109c-20 0-22-16-15-28 2-7 6-19 16-19 9 0 12 8 15 21 8 14 4 26-14 26" fill="#92ddc4"/>
+          <path d="M253 133V84m0 13 7-7"/>
+          <path fill="#e6efff" d="M188 61V28h14v33"/>
+          <path fill="#fff" d="M185 25h20v6h-20z"/>
+          <path fill="#c7dcff" d="M104 77h115v54H104z"/>
+          <path fill="#5284eb" d="M124 32h62l44 47h-81z"/>
+          <path fill="#fff" d="M76 75l46-47 46 47v56H76z"/>
+          <path fill="#315ec5" d="M65 76l57-58 58 58-6 6-52-53-51 53z"/>
+          <path d="M86 131v-20h15v20m40-33h16v16h-16zM86 89h16v14H86z" fill="#d9e9ff"/>
+          <path d="M87 119h13m-6-8v20m55-32v15m-7-8h14m-62-16v12m-7-6h14"/>
+          <path d="M112 130V97a10 10 0 1 1 20 0v33" fill="#6b96f6"/>
+          <path d="M109 127h26v4h-26z" fill="white"/><circle fill="#fff" cx="127" cy="111" r="1"/>
+          <circle cx="122" cy="61" r="11" fill="#f8fcff"/><path d="M111 61h22m-11-11v22"/>
+          <path d="M181 131V91h29v40" fill="white"/>
+          <path d="M185 98h21m-21 7h21m-21 7h21m-21 7h21" stroke="#a3bde9"/>
+          <path fill="#8ed6c1" d="M50 131q-2-13 11-12c-2-19 22-18 20-2q10-2 10 14h-41zm150 0q0-16 15-12c1-15 21-14 20 1q12-1 13 11z"/>
+          <path d="M20 132h261m-234 7h35m133 0h28m-138-1h34m-38 6h43"/>
+        </g>
+      </svg>
+
+          </section>
+          <p hidden id="caution"></p>
+          <div id="comparePane" class="matrix3"></div>
+          <div id="explore" hidden>
+           <div class="cap graphbar"><b id="graphLabel"></b><button class="bare" id="animateGraph"><span data-icon="play"></span><span id="graphPlayLabel">Play</span></button></div>
+           <div id="chart"></div>
+           <label class="time-range"><span>Keep the loan for <b id="sTimeValue"></b></span><input type="range" id="sTime" min="1" max="360" step="1"></label>
+           <div class="cap scale"><label class="toggle"><input type="checkbox" id="allYears">Show full term</label><span id="scaleText"></span></div>
+          </div>
+          <div class="strategy">
+           <div><label for="stay" id="stayLabel">Keep my current payment</label><p id="benefit"></p></div>
+           <input id="stay" type="checkbox" role="switch" aria-describedby="benefit">
+          </div>
+         </div>
+         <nav class="more" aria-label="Explore this result">
+          <button class="bare" id="play"><span data-icon="play"></span>Play summary</button>
+          <button class="bare" id="openFull" aria-expanded="false" aria-controls="full"><span id="fullLabel">See details</span><span data-icon="down"></span></button>
+          <button class="bare" id="layout" aria-controls="comparePane explore"><span id="layoutIcon"></span><span id="layoutName"></span></button>
+         </nav>
+         <p class="refi-note">Fixed-rate estimates for learning only. Payments exclude taxes, insurance and escrow.</p>
+         <section id="full" hidden>
+         <div class="panel matrix">
+          <div class="cap"><h2 id="tableTitle">Full comparison</h2><button class="bare" id="precision" aria-pressed="false">Show cents</button></div>
+          <div class="mobile-selector" role="group" aria-label="Refinancing plan"><button data-plan="minimum" aria-pressed="true">New minimum</button><button data-plan="same" aria-pressed="false">Same payment</button></div>
+          <div id="comparison"></div>
+
+         </div>
+         <div class="presets"><span>Try a change</span><button id="zero">No fees</button><button id="fees">$3,000 fees</button><button id="resetTerm">Restart at 30 years</button></div>
+         <details class="panel detail"><summary>How do the costs add up?</summary><div id="mathDetail"></div></details>
+         <div class="panel verdict" id="verdict" aria-live="polite" aria-atomic="true"></div><details class="panel detail" id="tips"><summary>Three checks before you sign</summary>
+
+      <div class="checks">
+      <article><span class="checkicon" data-icon="receipt"></span><h3>What will it cost?</h3><p id="costCopy"></p><p>Ask for the same term with and without points. A “no-cost” loan may raise the rate or add fees to the balance.</p></article>
+      <article><span class="checkicon" data-icon="file"></span><h3>Is there a payoff penalty?</h3><p id="penaltyCopy"></p><p>Ask when it expires. Also check whether your new loan charges for early payoff or extra principal payments.</p></article>
+      <article><span class="checkicon" data-icon="calendar"></span><h3>Will you refinance again?</h3><p id="timeCopy"></p><p>Try an earlier exit. Ask for a fixed quote and, if available, a 7/1 or 10/1 ARM with the same fees.</p></article>
+      </div>
+      <details class="panel detail explainer"><summary>Should I shop for a 7/1 or 10/1 ARM?</summary>
+      <p>On a 7/1 or 10/1 adjustable-rate mortgage, the starting rate is fixed for seven or ten years, then it can change once a year. A 7/6 or 10/6 can adjust every six months after that fixed period.</p>
+      <p id="armNote"></p>
+      <p>Ask the lender for the index, margin, rate floor, adjustment caps and highest possible payment. Check whether that payment would fit your budget if you could not sell or refinance. This calculator models fixed rates only. Never treat an introductory rate as a guaranteed lifetime rate.</p></details>
+      </details><details class="panel detail explainer" id="method"><summary>Assumptions, formulas and sources</summary>
+       <h3>What counts as savings?</h3>
+       <p>Costs here are future interest and fees in nominal U.S. dollars. For the same number of months, subtract the new loan’s interest, net closing costs and current prepayment penalty from the current loan’s interest. The result includes the effect of paying down different amounts of principal. It is also the difference in cumulative payments plus balances at exit, less cash fees paid today. Earlier interest is already spent.</p>
+       <p>The interest break-even is the first monthly payment after which cumulative interest avoided covers the fees. If the loan runs longer, this gain can reverse. Payment relief alone is a different measure. The detailed comparison shows both.</p>
+       <h3>What is modeled?</h3>
+       <p>Two fully amortizing, fixed-rate U.S. loans with monthly payments. Use the note rate, not APR. Monthly rate <i>r</i> equals the annual percent divided by 1,200. Payment equals balance × r ÷ [1 − (1 + r)<sup>−months</sup>]. At 0%, divide the balance by the months. Monthly interest is the opening balance × r. Remaining payment goes to principal. The last payment is capped. Calculations keep full precision until display. Lender rounding may vary.</p>
+       <p>The original amount, start date, term and rate estimate today’s balance. We assume payments on each monthly anniversary, no payment holiday and the next payment one month after comparison. A manually lowered balance assumes the original scheduled payment continues. The matched term uses the estimated remaining payment count. Ask which terms a lender actually offers.</p>
+       <p>Closing costs can be paid in cash or financed. The old loan penalty is paid in cash. We count financed fees once, plus the interest on them. The unchanged-payment scenario applies extra money directly to principal, if allowed. It appears only when the existing payment covers the new minimum.</p>
+       <p>No cash out, adjustable rates, daily or prepaid interest, later exit fees, taxes, insurance, mortgage insurance, escrow, opportunity cost or tax deductions are modeled. Check them separately if they differ. Verify the lender’s payoff statement and Loan Estimate. This is an educational estimate, not a loan offer.</p>
+       <h3>U.S. consumer references</h3>
+       <ul>
+       <li><a href="https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/" target="_blank" rel="noopener noreferrer">CFPB · Compare Loan Estimates and five-year borrowing costs</a></li>
+       <li><a href="https://www.consumerfinance.gov/ask-cfpb/is-there-such-a-thing-as-a-no-cost-or-no-closing-loan-or-refinancing-en-141/" target="_blank" rel="noopener noreferrer">CFPB · Where “no-cost” fees can go</a></li>
+       <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/" target="_blank" rel="noopener noreferrer">CFPB · Prepayment penalties</a></li>
+       <li><a href="https://files.consumerfinance.gov/f/201603_cfpb_booklet_charm.pdf#page=20" target="_blank" rel="noopener noreferrer">CFPB · Understanding ARM terms</a> and <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/" target="_blank" rel="noopener noreferrer">reset risk</a></li>
+       <li><a href="https://myhome.freddiemac.com/resources/calculators/extra-payments" target="_blank" rel="noopener noreferrer">Freddie Mac · Extra principal payments</a></li>
+       </ul>
+      </details>
+
+         </section>
+        </div>
+       </section>
+      </div>
+      <dialog id="editor" aria-label="Edit loan details">
+       <div class="editorTop cap"><b>Loan details</b><button aria-label="Cancel editing" id="closeEdit" class="iconbtn" data-icon="x"></button></div>
+       <form class="panel inputs" id="inputs" novalidate>
+        <div class="cap"><h2>Your current loan</h2><span class="sample" id="sample">Example</span></div>
+        <div class="grid">
+         <label>Original loan amount<span class="unit"><span>$</span><input id="amount" inputmode="decimal" autocomplete="off" required></span></label>
+         <label>Loan start date<span class="unit date"><input id="start" type="date" required min="1900-01-01" max="2199-12-31"></span></label>
+         <label>Original term<span class="unit"><input id="term" type="number" step="1" min="1" max="40" required><span>years</span></span></label>
+         <label>Current rate<span class="unit"><input id="rate" type="number" step=".125" min="0" max="30" inputmode="decimal" required><span>%</span></span></label>
+        </div>
+        <div class="outstanding" id="outstanding"></div>
+        <details id="adjust"><summary>Check balance and dates</summary>
+         <div class="grid">
+          <label>Compare as of<span class="unit date"><input type="date" id="asof" min="1900-01-01" max="2199-12-31" required></span></label>
+          <label>Payments made<span class="unit"><input id="paid" type="number" min="0" max="479" step="1" placeholder="Auto"></span></label>
+          <label class="span2">Statement balance, if lower<span class="unit"><span>$</span><input id="balance" inputmode="decimal" placeholder="Use scheduled balance" autocomplete="off"></span></label>
+         </div>
+         <p class="note">We count monthly payments starting one month after the start date. Override the count for your first due date. Use the lower balance for extra principal paid without a recast. Clear either override to estimate again.</p>
+        </details>
+        <div class="divider"></div>
+        <div class="cap"><h2>Refinance offer</h2><span id="drop"></span></div>
+        <div class="grid">
+         <label>New rate<span class="unit"><input id="quote" type="number" step=".125" min="0" max="30" inputmode="decimal" required><span>%</span></span></label>
+         <label>New term<select id="length"><option value="match">Same end date</option><option value="360">30 years</option><option value="300">25 years</option><option value="240">20 years</option><option value="180">15 years</option><option value="120">10 years</option><option value="custom">Other term</option></select></label>
+         <label id="customWrap" class="span2" hidden>Custom term<span class="unit"><input id="custom" type="number" step="1" min="1" max="480" value="324"><span>months</span></span></label>
+         <label>Closing costs<span class="unit"><span>$</span><input id="cost" inputmode="decimal" autocomplete="off" required></span></label>
+         <label>Prepayment penalty<span class="unit"><span>$</span><input id="penalty" inputmode="decimal" autocomplete="off" required></span></label>
+        </div>
+        <label class="toggle"><input id="roll" type="checkbox"><span>Roll closing costs into the new loan</span></label>
+        <p class="note">Include points and subtract lender credits. Enter the old loan’s payoff penalty separately.</p>
+        <div class="divider"></div>
+        <div class="cap"><label for="horizon">Time until sale or next refinance</label><b id="hLabel"></b></div>
+        <input type="range" id="horizon" min="1" max="360" step="1" value="60" aria-label="Time until sale or next refinance in months">
+        <div class="hints" id="hints"></div>
+        <div class="warn" id="error" role="alert" hidden></div>
+        <div class="applybar"><button type="button" id="reset" class="bare">Reset example</button><button type="submit" class="primary apply">Compare loans</button></div>
+       </form>
+      </dialog>
+      <dialog id="movie" aria-label="Your animated refinance summary"><div id="story"></div><div class="moviebar"><button id="prev" class="bare" disabled>Previous</button><button class="primary" id="pause" autofocus>Pause</button><button id="next" class="bare">Next</button><button id="closeMovie" class="iconbtn" data-icon="x" aria-label="Close summary"></button></div></dialog>
+    </template>
   </div>
 </main>
 <dialog id="schedule" aria-labelledby="sch-title">

@@ -12,7 +12,7 @@ Plain HTML, CSS, and JavaScript — no build step, no backend. Designed for phon
 
 Run `python3 scripts/preview.py` and open [localhost](http://127.0.0.1:8765/). The local server serves the public pages and assets, excludes the reference package and removes the Google Analytics loader in memory. Stop it with Control+C.
 
-Run `python3 tests/check_pages.py`, `node tests/mortgage.test.cjs` and `node tests/income.test.cjs` for local route, asset and model checks. These checks use Python 3.9+ and Node 18+ without package installation.
+Run `python3 tests/check_pages.py`, `node tests/mortgage.test.cjs`, `node tests/refinance.test.cjs` and `node tests/income.test.cjs` for local route, asset and model checks. These checks use Python 3.9+ and Node 18+ without package installation.
 
 ---
 
@@ -55,7 +55,7 @@ assets/notebook.*     directories, filters, prompts and scenarios
 assets/home.*         homepage disclosures and parent resources
 trump-accounts/       parent guide with contribution and deadline examples
 custodial-accounts/   parent guide with investment income and gift examples
-mortgage-calculator/  Home and Car tabs in Tools, loan comparisons, payment schedule and CSV export
+mortgage-calculator/  Home, Car and Should I refinance? tabs, loan comparisons, schedules and CSV export
 assets/site.js        menu, lesson navigation, calculators, quick checks
 favicon.svg, og-image.png, robots.txt, sitemap.xml
 ```

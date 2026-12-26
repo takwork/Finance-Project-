@@ -40,6 +40,7 @@ class Check(HTMLParser):
         super().__init__()
         self.file = file
         self.ids = set()
+        self.scope = ''
         self.metadata = {}
         self.ga_loaders = []
         self.ga_configs = []
@@ -60,6 +61,8 @@ class Check(HTMLParser):
             self.ga_configs.extend(re.findall(r"""gtag\(\s*['"]config['"]\s*,\s*['"]([^'"]+)['"]""", data))
 
     def handle_endtag(self, tag):
+        if tag == 'template':
+            self.scope = ''
         if tag == 'footer':
             self.in_footer = False
         if tag == 'script':
@@ -67,6 +70,9 @@ class Check(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'template' and 'shadowrootmode' in data:
+            # IDs and references resolve separately in each shadow tree.
+            self.scope = data['id'] + '/'
         if tag == 'footer':
             self.in_footer = True
         if self.in_footer and tag == 'a':
@@ -87,8 +93,8 @@ class Check(HTMLParser):
             assert 'canonical' not in self.metadata, self.file
             self.metadata['canonical'] = data['href']
         if 'id' in data:
-            assert data['id'] not in self.ids, (self.file, data['id'])
-            self.ids.add(data['id'])
+            assert self.scope + data['id'] not in self.ids, (self.file, data['id'])
+            self.ids.add(self.scope + data['id'])
         if tag == 'dialog':
             self.dialogs += 1
         if 'data-open' in data:
@@ -98,7 +104,7 @@ class Check(HTMLParser):
         if tag == 'details' and 'question' in data.get('class', '').split():
             self.questions += 1
         for key in ['for', 'aria-labelledby', 'aria-controls', 'aria-describedby']:
-            refs.extend((self.file, item) for item in data.get(key, '').split())
+            refs.extend((self.file, self.scope + item) for item in data.get(key, '').split())
         for key in ['src', 'href']:
             if key in data:
                 check_url(self.file, data[key])
@@ -162,5 +168,6 @@ assert {'birthday', 'last'} <= pages[ROOT / required[1]].ids
 assert {'interest','dividends','gains','sheet-tax','when','sale'} <= pages[ROOT / required[2]].ids
 loan = pages[ROOT / required[3]]
 assert {'price', 'down', 'rate', 'compare', 'download', 'schedule'} <= loan.ids
-assert loan.dialogs == 2
+assert loan.dialogs == 4
+assert {'home-tab', 'car-tab', 'refinance-tab', 'refinance-template/editor', 'refinance-template/movie'} <= loan.ids
 print('Checked',len(pages),'pages, local assets, link targets and control IDs.')
