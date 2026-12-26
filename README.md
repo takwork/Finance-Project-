@@ -1,4 +1,4 @@
-# Teen Money Lab
+# High School Finance
 
 A free, interactive personal finance site for high school students, live at **[highschool-finance.com](https://highschool-finance.com/)**.
 

@@ -35,5 +35,5 @@ class Preview(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     handler = partial(Preview, directory=str(ROOT))
     with ThreadingHTTPServer(('127.0.0.1', 8765), handler) as server:
-        print('Teen Money Lab preview at http://127.0.0.1:8765/')
+        print('High School Finance preview at http://127.0.0.1:8765/')
         server.serve_forever()

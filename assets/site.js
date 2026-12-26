@@ -122,7 +122,7 @@
     dlg.setAttribute('aria-label', 'Site menu');
     dlg.innerHTML = `
       <div class="drawer-head">
-        <a class="logo" href="${href('index')}"><img src="${ROOT}assets/mark.svg" width="32" height="32" alt=""><span>Teen Money <em>Lab</em></span></a>
+        <a class="logo" href="${href('index')}"><img src="${ROOT}assets/mark.svg" width="32" height="32" alt=""><span>High School <em>Finance</em></span></a>
         <button class="menu-btn" id="menu-close" aria-label="Close menu" autofocus>×</button>
       </div>
       ${progressBox('drawer-progress')}
